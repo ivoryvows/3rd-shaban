@@ -16,7 +16,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-
 :root{
   --red:#941b2b;
   --deep-red:#59001b;
@@ -43,7 +42,7 @@ body{
   background:var(--deep-red);
 }
 
-/* SILK BACKGROUND */
+/* CLEAR SILK BACKGROUND */
 
 #mainSite{
   display:none;
@@ -52,17 +51,12 @@ body{
   min-height:100vh;
   overflow:visible;
 
-  background:
-    linear-gradient(
-      rgba(255,250,240,.035),
-      rgba(255,250,240,.035)
-    ),
-    url("silk.JPG") center center / cover fixed;
+  background:url("silk.JPG") center center / cover fixed;
 }
 
 #mainSite.visible{
   display:block;
-  animation:siteReveal 2s ease forwards;
+  animation:siteReveal 1.8s ease forwards;
 }
 
 @keyframes siteReveal{
@@ -79,6 +73,8 @@ body{
   overflow:hidden;
   background:#f8f0df;
   cursor:pointer;
+
+  transition:opacity 2s ease;
 }
 
 #cover img{
@@ -103,10 +99,7 @@ body{
 #cover.hide{
   opacity:0;
   pointer-events:none;
-  transition:opacity 2s ease;
 }
-
-/* TAP TO OPEN */
 
 .tapText{
   position:absolute;
@@ -166,7 +159,6 @@ body{
   0%,100%{
     box-shadow:0 0 10px rgba(198,166,106,.4);
   }
-
   50%{
     box-shadow:0 0 23px rgba(148,27,43,.5);
   }
@@ -217,11 +209,9 @@ body{
   0%{
     transform:translate3d(0,-5vh,0);
   }
-
   50%{
     transform:translate3d(18px,50vh,0);
   }
-
   100%{
     transform:translate3d(-12px,110vh,0);
   }
@@ -252,35 +242,29 @@ body{
   object-fit:contain;
 }
 
-/* SEPARATE SCROLL PAGE */
+/* SCROLL SEPARATE FULL SCREEN PAGE */
 
 .scrollSection{
   position:relative;
   width:100%;
 
+  height:100vh;
+  height:100svh;
   min-height:100vh;
-  min-height:100svh;
 
   display:flex;
   justify-content:center;
   align-items:center;
 
   margin:0;
-  padding:35px 0;
+  padding:0;
 
-  overflow:visible;
+  overflow:hidden;
 
-  /* SAME SILK BACKGROUND AS WEBSITE */
-
-  background:
-    linear-gradient(
-      rgba(255,250,240,.035),
-      rgba(255,250,240,.035)
-    ),
-    url("silk.JPG") center center / cover fixed;
+  background:url("silk.JPG") center center / cover fixed;
 }
 
-/* SCROLL STAGE */
+/* CLOSED SCROLL STAGE */
 
 .scrollStage{
   position:relative;
@@ -292,15 +276,14 @@ body{
   margin:0 auto;
 
   overflow:hidden;
-
   isolation:isolate;
 
   transition:
-    height 4.5s cubic-bezier(.22,.65,.25,1);
+    height 6.5s cubic-bezier(.22,.65,.25,1);
 }
 
 /* FULL SCROLL IMAGE
-   HIDDEN WHILE CLOSED */
+   COMPLETELY HIDDEN UNTIL OPEN */
 
 .scrollImage{
   position:absolute;
@@ -313,17 +296,18 @@ body{
   display:block;
 
   opacity:0;
+  visibility:hidden;
 
-  transform:scaleY(.02);
+  transform:scaleY(.015);
   transform-origin:top center;
 
   transition:
-    opacity 1.5s ease,
-    transform 4.5s cubic-bezier(.22,.65,.25,1);
+    opacity 1.8s ease,
+    transform 6.5s cubic-bezier(.22,.65,.25,1),
+    visibility 0s linear 1.8s;
 }
 
-/* TOP ROLLER CROP
-   TAKEN FROM SAME SCROLL IMAGE */
+/* TOP ROLLER CROP */
 
 .rollerTop{
   position:absolute;
@@ -342,12 +326,10 @@ body{
 
   filter:drop-shadow(0 3px 4px rgba(60,20,10,.3));
 
-  transition:
-    opacity 1.8s ease;
+  transition:opacity 2.2s ease;
 }
 
-/* BOTTOM ROLLER CROP
-   SAME IMAGE, BOTTOM PART */
+/* BOTTOM ROLLER CROP */
 
 .rollerBottom{
   position:absolute;
@@ -368,25 +350,30 @@ body{
   filter:drop-shadow(0 3px 4px rgba(60,20,10,.3));
 
   transition:
-    top 4.5s cubic-bezier(.22,.65,.25,1),
-    opacity 1.8s ease;
+    top 6.5s cubic-bezier(.22,.65,.25,1),
+    opacity 2.2s ease;
 }
 
-/* OPENING STATE */
+/* OPENING ANIMATION */
 
 .scrollStage.open{
-  height:var(--scroll-full-height,auto);
-  overflow:visible;
+  height:var(--scroll-full-height);
+  overflow:hidden;
 }
 
 .scrollStage.open .scrollImage{
-  position:relative;
+  visibility:visible;
   opacity:1;
   transform:scaleY(1);
+
+  transition:
+    opacity 1.8s ease,
+    transform 6.5s cubic-bezier(.22,.65,.25,1),
+    visibility 0s;
 }
 
-/* ROLLERS FADE AWAY
-   SO THEY DON'T LOOK DUPLICATED */
+/* REMOVE CROPPED ROLLERS
+   WHEN FULL SCROLL IS REVEALED */
 
 .scrollStage.open .rollerTop{
   opacity:0;
@@ -394,13 +381,11 @@ body{
 }
 
 .scrollStage.open .rollerBottom{
-  top:auto;
-  bottom:0;
   opacity:0;
   pointer-events:none;
 }
 
-/* GOLD FRAME FOR PICTURES */
+/* GOLD FRAME */
 
 .pictureFrame{
   position:relative;
@@ -435,7 +420,7 @@ body{
   object-fit:contain;
 }
 
-/* TALL PICTURES */
+/* IMAGE SECTIONS */
 
 .longPicture{
   position:relative;
@@ -451,14 +436,12 @@ body{
   background:transparent;
 }
 
-/* WAQT IMAGE */
-
 .waqtFrame{
   width:86%;
   max-width:650px;
 }
 
-/* VIDEO SECTION */
+/* VIDEO SECTIONS */
 
 .videoSection{
   position:relative;
@@ -474,7 +457,7 @@ body{
   background:transparent;
 }
 
-/* DELICATE GOLD VIDEO FRAME */
+/* GOLD VIDEO FRAME */
 
 .goldFrame{
   width:86%;
@@ -511,10 +494,13 @@ body{
   background:transparent;
 }
 
-/* LOCATION IMAGE */
+/* ZAINAB IMAGE CENTER */
 
 .locationLink{
-  display:block;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
   width:100%;
 
   text-decoration:none;
@@ -527,7 +513,7 @@ body{
   transform:scale(.99);
 }
 
-/* ZAINAB SOFT BOTTOM FADE */
+/* SOFT BOTTOM FADE */
 
 .zainabFrame{
   border-bottom:0;
@@ -584,23 +570,11 @@ body{
 @media(max-width:600px){
 
   #mainSite{
-    background:
-      linear-gradient(
-        rgba(255,250,240,.035),
-        rgba(255,250,240,.035)
-      ),
-      url("silk.JPG") center center / cover fixed;
+    background:url("silk.JPG") center center / cover fixed;
   }
 
   .scrollSection{
-    padding:25px 0;
-
-    background:
-      linear-gradient(
-        rgba(255,250,240,.035),
-        rgba(255,250,240,.035)
-      ),
-      url("silk.JPG") center center / cover fixed;
+    background:url("silk.JPG") center center / cover fixed;
   }
 
   .scrollStage{
@@ -681,7 +655,7 @@ body{
       <img src="domb.PNG" alt="Dome">
     </section>
 
-    <!-- SEPARATE SCROLL PAGE -->
+    <!-- SEPARATE CLOSED SCROLL PAGE -->
 
     <section class="scrollSection" id="scrollSection">
 
@@ -694,11 +668,11 @@ body{
           alt="Labbaik Ya Hussain Invitation Scroll"
         >
 
-        <!-- TOP CROP -->
+        <!-- CROPPED TOP ROLLER -->
 
         <div class="rollerTop"></div>
 
-        <!-- BOTTOM CROP -->
+        <!-- CROPPED BOTTOM ROLLER -->
 
         <div class="rollerBottom"></div>
 
@@ -726,7 +700,6 @@ body{
 
         <video
           src="rida.MP4"
-          autoplay
           muted
           loop
           playsinline
@@ -745,7 +718,6 @@ body{
 
         <video
           src="sano.MOV"
-          autoplay
           muted
           loop
           playsinline
@@ -756,14 +728,14 @@ body{
 
     </section>
 
-    <!-- ZAINAB IMAGE
-         BELOW SANO VIDEO
+    <!-- ZAINAB IMAGE CENTER
+         BELOW BOTH VIDEOS
          TAP TO OPEN LOCATION -->
 
     <section class="longPicture">
 
       <a
-        href="https://www.google.com/maps/search/?api=1&query=Plot+A%2C+1%2F22%2C+Block+1%2C+Nazimabad%2C+Karachi%2C+74600%2C+Pakistan"
+        href="https://www.google.com/maps/search/?api=1&query=Plot+A%2C+1%2F22%2C+Block+1%2C+Nazimnabad%2C+Karachi%2C+74600%2C+Pakistan"
         target="_blank"
         rel="noopener"
         class="locationLink"
@@ -812,16 +784,12 @@ function startMusic(){
 
   musicStarted = true;
 
-  function playFrom40(){
+  const playFrom40 = ()=>{
 
-    if(music.duration <= 40){
-
-      music.currentTime = 0;
-
-    }else{
-
+    if(music.duration > 40){
       music.currentTime = 40;
-
+    }else{
+      music.currentTime = 0;
     }
 
     music.play().then(()=>{
@@ -838,7 +806,7 @@ function startMusic(){
 
     });
 
-  }
+  };
 
   if(music.readyState >= 1){
 
@@ -865,7 +833,7 @@ function openInvitation(){
 
   if(cover.classList.contains("zoom")) return;
 
-  /* MUSIC STARTS AT 40 SEC */
+  /* MUSIC STARTS FROM 40 SEC */
 
   startMusic();
 
@@ -896,14 +864,6 @@ function openInvitation(){
   /* GOLD DOTS */
 
   createDots();
-
-  /* PLAY VIDEOS */
-
-  document.querySelectorAll("video").forEach(video=>{
-
-    video.play().catch(()=>{});
-
-  });
 
 }
 
@@ -981,13 +941,14 @@ const scrollImage = document.getElementById("scrollImage");
 
 let scrollOpened = false;
 let scrollBusy = false;
-let scrollTimer = null;
 
-/* OPEN SCROLL */
+/* OPEN SCROLL ONLY WHEN FULL PAGE IS REACHED */
 
 function openScroll(){
 
   if(scrollOpened || scrollBusy) return;
+
+  /* WAIT FOR IMAGE TO LOAD */
 
   if(!scrollImage.complete || !scrollImage.naturalWidth){
 
@@ -999,13 +960,21 @@ function openScroll(){
 
   }
 
+  /* CONFIRM PAGE IS REALLY AT THE SCROLL */
+
+  const rect = scrollSection.getBoundingClientRect();
+
+  if(rect.top > 10 || rect.bottom < window.innerHeight * 0.85){
+    return;
+  }
+
   scrollBusy = true;
 
-  /* LOCK PAGE DURING OPENING */
+  /* LOCK PAGE WHILE SCROLL OPENS */
 
   document.body.style.overflow = "hidden";
 
-  /* CALCULATE FULL IMAGE HEIGHT */
+  /* FULL IMAGE HEIGHT */
 
   const fullHeight =
     scrollImage.naturalHeight *
@@ -1016,17 +985,21 @@ function openScroll(){
     fullHeight + "px"
   );
 
-  /* START OPENING */
+  /* START SMOOTH OPENING */
 
   requestAnimationFrame(()=>{
 
-    scrollStage.classList.add("open");
+    requestAnimationFrame(()=>{
+
+      scrollStage.classList.add("open");
+
+    });
 
   });
 
-  /* UNLOCK AFTER OPEN ANIMATION */
+  /* UNLOCK ONLY AFTER OPENING IS FINISHED */
 
-  scrollTimer = setTimeout(()=>{
+  setTimeout(()=>{
 
     document.body.style.overflow = "";
 
@@ -1035,17 +1008,17 @@ function openScroll(){
 
     scrollStage.style.height = "auto";
 
-  },4700);
+  },6800);
 
 }
 
-/* AUTO OPEN WHEN ARRIVING AT SCROLL PAGE */
+/* OBSERVE SCROLL PAGE */
 
 const scrollObserver = new IntersectionObserver((entries)=>{
 
   entries.forEach(entry=>{
 
-    if(entry.isIntersecting){
+    if(entry.isIntersecting && entry.intersectionRatio >= 0.85){
 
       openScroll();
 
@@ -1054,10 +1027,38 @@ const scrollObserver = new IntersectionObserver((entries)=>{
   });
 
 },{
-  threshold:0.35
+  threshold:[0.85,0.95,1]
 });
 
 scrollObserver.observe(scrollSection);
+
+/* VIDEO PLAYBACK WHEN VISIBLE */
+
+document.querySelectorAll("video").forEach(video=>{
+
+  const videoObserver = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+      if(entry.isIntersecting){
+
+        video.play().catch(()=>{});
+
+      }else{
+
+        video.pause();
+
+      }
+
+    });
+
+  },{
+    threshold:0.15
+  });
+
+  videoObserver.observe(video);
+
+});
 
 /* VIDEO LOOP */
 
@@ -1070,36 +1071,6 @@ document.querySelectorAll("video").forEach(video=>{
     video.play().catch(()=>{});
 
   });
-
-});
-
-/* PLAY VIDEOS WHEN VISIBLE */
-
-const videoObserver = new IntersectionObserver((entries)=>{
-
-  entries.forEach(entry=>{
-
-    const video = entry.target;
-
-    if(entry.isIntersecting){
-
-      video.play().catch(()=>{});
-
-    }else{
-
-      video.pause();
-
-    }
-
-  });
-
-},{
-  threshold:0.15
-});
-
-document.querySelectorAll("video").forEach(video=>{
-
-  videoObserver.observe(video);
 
 });
 
