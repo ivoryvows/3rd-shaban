@@ -9,7 +9,6 @@
 <title>Labbaik Ya Hussain | Mehfil Invitation</title>
 <meta name="description" content="Labbaik Ya Hussain | Mehfil Invitation. Aap sab se shirkat ki guzarish hai.">
 
-<!-- WHATSAPP / SOCIAL PREVIEW -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Labbaik Ya Hussain | Mehfil Invitation">
 <meta property="og:description" content="Aap sab se shirkat ki guzarish hai">
@@ -62,7 +61,7 @@ body{
   position:relative;
 }
 
-/* SILK BACKGROUND */
+/* SILK BACKGROUND - UNCHANGED */
 
 #silkBackground{
   position:fixed;
@@ -263,7 +262,7 @@ body{
   align-items:center;
   margin:0;
   padding:0;
-  overflow:hidden;
+  overflow:visible;
   background:transparent;
 }
 
@@ -275,15 +274,19 @@ body{
   max-width:700px;
   height:130px;
   margin:0 auto;
+
   overflow:hidden;
   isolation:isolate;
+
   --roller-height:72px;
+
   will-change:height;
+
   transition:
-    height 10.5s cubic-bezier(.22,.61,.36,1);
+    height 11s cubic-bezier(.22,.61,.36,1);
 }
 
-/* FINAL ORIGINAL SCROLL IMAGE */
+/* FINAL ORIGINAL IMAGE */
 
 .scrollImage{
   position:absolute;
@@ -292,33 +295,42 @@ body{
   width:100%;
   height:auto;
   display:block;
+
   opacity:0;
-  z-index:1;
+  z-index:10;
+
   pointer-events:none;
   backface-visibility:hidden;
+
   transform:translateZ(0);
-  transition:opacity 1s ease;
+
+  transition:opacity 1.4s ease;
 }
 
-/* PAPER REVEAL */
+/* PAPER REVEAL LAYER */
 
 .scrollPaper{
   position:absolute;
   top:0;
   left:0;
+
   width:100%;
   height:auto;
+
   display:block;
+
   opacity:0;
   z-index:2;
+
   pointer-events:none;
   backface-visibility:hidden;
+
   transform:translateZ(0);
 
   clip-path:inset(11.5% 11% 88.5% 11%);
 
   transition:
-    clip-path 10.5s cubic-bezier(.22,.61,.36,1),
+    clip-path 11s cubic-bezier(.22,.61,.36,1),
     opacity 1s ease;
 }
 
@@ -328,9 +340,11 @@ body{
   position:absolute;
   top:0;
   left:0;
+
   width:100%;
   height:72px;
-  z-index:5;
+
+  z-index:6;
 
   background-image:url("scroll.PNG");
   background-repeat:no-repeat;
@@ -341,11 +355,11 @@ body{
 
   backface-visibility:hidden;
   transform:translateZ(0);
-  will-change:transform,opacity;
+
+  will-change:transform;
 
   transition:
-    transform 10.5s cubic-bezier(.22,.61,.36,1),
-    opacity 2s ease 8.5s;
+    transform 11s cubic-bezier(.22,.61,.36,1);
 }
 
 /* BOTTOM ROLLER */
@@ -354,9 +368,11 @@ body{
   position:absolute;
   left:0;
   top:58px;
+
   width:100%;
   height:72px;
-  z-index:6;
+
+  z-index:7;
 
   background-image:url("scroll.PNG");
   background-repeat:no-repeat;
@@ -367,11 +383,11 @@ body{
 
   backface-visibility:hidden;
   transform:translateZ(0);
-  will-change:top,opacity;
+
+  will-change:top;
 
   transition:
-    top 10.5s cubic-bezier(.22,.61,.36,1),
-    opacity 2s ease 8.5s;
+    top 11s cubic-bezier(.22,.61,.36,1);
 }
 
 /* OPEN STATE */
@@ -381,33 +397,23 @@ body{
   overflow:hidden;
 }
 
-/* PAPER REVEALS GRADUALLY */
+/* PAPER OPENS FROM CENTER */
 
 .scrollStage.open .scrollPaper{
   opacity:1;
   clip-path:inset(11.5% 11% 11.5% 11%);
 }
 
-/* FINAL IMAGE HIDDEN DURING OPENING */
-
-.scrollStage.open .scrollImage{
-  opacity:0;
-}
-
 /* TOP ROLLER MOVES UP */
 
 .scrollStage.open .rollerTop{
-  opacity:0;
-  transform:translateY(-55px);
-  pointer-events:none;
+  transform:translateY(-10px);
 }
 
 /* BOTTOM ROLLER MOVES DOWN */
 
 .scrollStage.open .rollerBottom{
   top:calc(var(--scroll-full-height) - var(--roller-height));
-  opacity:0;
-  pointer-events:none;
 }
 
 /* FINISHED OPEN SCROLL */
@@ -417,21 +423,31 @@ body{
   overflow:visible;
 }
 
+/* FINAL IMAGE FADES IN */
+
 .scrollStage.finished .scrollImage{
   position:relative;
   top:auto;
   left:auto;
+
   opacity:1;
   z-index:10;
 }
 
+/* REVEAL LAYER FADES OUT */
+
 .scrollStage.finished .scrollPaper{
-  display:none;
+  opacity:0;
+  transition:opacity 1.4s ease;
 }
+
+/* HIDE ROLLERS AFTER FINAL IMAGE */
 
 .scrollStage.finished .rollerTop,
 .scrollStage.finished .rollerBottom{
-  display:none;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.4s ease;
 }
 
 /* GOLD FRAME */
@@ -675,16 +691,12 @@ body{
 
       <div class="scrollStage" id="scrollStage">
 
-        <!-- FULL IMAGE ONLY AFTER OPENING -->
-
         <img
           src="scroll.PNG"
           class="scrollImage"
           id="scrollImage"
           alt="Labbaik Ya Hussain Invitation Scroll"
         >
-
-        <!-- PAPER REVEAL LAYER -->
 
         <img
           src="scroll.PNG"
@@ -693,11 +705,7 @@ body{
           alt=""
         >
 
-        <!-- TOP ROLLER -->
-
         <div class="rollerTop" id="rollerTop"></div>
-
-        <!-- BOTTOM ROLLER -->
 
         <div class="rollerBottom" id="rollerBottom"></div>
 
@@ -870,6 +878,7 @@ const scrollSection=document.getElementById("scrollSection");
 const scrollStage=document.getElementById("scrollStage");
 const scrollImage=document.getElementById("scrollImage");
 const scrollPaper=document.getElementById("scrollPaper");
+const rollerTop=document.getElementById("rollerTop");
 const rollerBottom=document.getElementById("rollerBottom");
 
 let scrollOpened=false;
@@ -877,7 +886,7 @@ let scrollBusy=false;
 
 function openScroll(){
 
-  if(scrollOpened || scrollBusy) return;
+  if(scrollOpened || scrollBusy)return;
 
   if(!scrollImage.complete || !scrollImage.naturalWidth){
     scrollImage.addEventListener("load",openScroll,{once:true});
@@ -909,12 +918,13 @@ function openScroll(){
     rollerHeight+"px"
   );
 
-  /* RESET BOTTOM ROLLER */
+  /* RESET ROLLERS */
 
+  rollerTop.style.transform="translateY(0)";
   rollerBottom.style.top=
     window.innerWidth<=600 ? "48px" : "58px";
 
-  /* RESET CLOSED STATE */
+  /* RESET CLOSED STAGE */
 
   scrollStage.classList.remove("finished");
   scrollStage.classList.remove("open");
@@ -930,20 +940,26 @@ function openScroll(){
 
   void scrollStage.offsetHeight;
 
-  /* START OPENING */
+  /* OPEN ANIMATION */
 
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=>{
 
       scrollStage.classList.add("open");
 
+      scrollPaper.style.opacity="1";
       scrollPaper.style.clipPath=
         "inset(11.5% 11% 11.5% 11%)";
+
+      rollerTop.style.transform="translateY(-10px)";
+
+      rollerBottom.style.top=
+        "calc(var(--scroll-full-height) - var(--roller-height))";
 
     });
   });
 
-  /* FINISH AFTER FULL SLOW OPENING */
+  /* FINISH OPENING AND SHOW ORIGINAL IMAGE */
 
   setTimeout(()=>{
 
@@ -962,7 +978,7 @@ function openScroll(){
 
 function checkScrollPosition(){
 
-  if(scrollOpened || scrollBusy) return;
+  if(scrollOpened || scrollBusy)return;
 
   const rect=scrollSection.getBoundingClientRect();
 
