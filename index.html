@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -223,7 +222,10 @@ body{
   object-fit:contain;
 }
 
-/* SCROLL SECTION */
+/* ==============================
+   REALISTIC CSS LAYERED SCROLL
+   ============================== */
+
 .scrollSection{
   position:relative;
   width:100%;
@@ -238,7 +240,7 @@ body{
   background:transparent;
 }
 
-/* CLOSED SCROLL STAGE */
+/* Closed scroll: both rollers close together */
 .scrollStage{
   position:relative;
   width:92%;
@@ -247,10 +249,11 @@ body{
   margin:0 auto;
   overflow:hidden;
   isolation:isolate;
-  transition:height 7.5s cubic-bezier(.16,1,.3,1);
+  transition:
+    height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-/* ORIGINAL FULL IMAGE LAYERS */
+/* All layers use the exact original image size */
 .scrollLayer{
   position:absolute;
   left:0;
@@ -261,23 +264,24 @@ body{
   max-width:none;
   object-fit:fill;
   pointer-events:none;
+  will-change:transform;
 }
 
 /* TOP ROLLER
-   Original crop:
-   X 4%-96%
-   Y 4.2%-11.8%
+   Crop X: 4%-96%
+   Crop Y: 4.2%-11.8%
 */
 .scrollTop{
   z-index:5;
   clip-path:inset(4.2% 4% 88.2% 4%);
   transform:translateY(-4.2%);
+  transition:
+    transform 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-/* PAPER
-   Original crop:
-   X 12%-88%
-   Y 11.8%-88.2%
+/* MIDDLE PAPER
+   Crop X: 12%-88%
+   Crop Y: 11.8%-88.2%
 */
 .scrollPaper{
   z-index:2;
@@ -291,43 +295,47 @@ body{
 }
 
 /* BOTTOM ROLLER
-   Original crop:
-   X 4%-96%
-   Y 88.2%-95.8%
+   Crop X: 4%-96%
+   Crop Y: 88.2%-95.8%
+
+   Closed: moved up to sit beside top roller
+   Open: returns to original image position
 */
 .scrollBottom{
   z-index:6;
   clip-path:inset(88.2% 4% 4.2% 4%);
-  transform:translateY(calc(var(--closedShift,0px) - 88.2%));
+  transform:translateY(-84%);
+  transition:
+    transform 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-/* OPENING */
-.scrollStage.open{
+/* OPENED STAGE */
+.scrollStage.open,
+.scrollStage.finished{
   height:var(--fullH,600px);
 }
 
-/* PAPER UNFOLDS */
+/* PAPER REVEALS */
 .scrollStage.open .scrollPaper,
 .scrollStage.finished .scrollPaper{
   transform:scaleY(1);
   opacity:1;
 }
 
-/* BOTTOM ROLLER MOVES INTO ITS ORIGINAL POSITION */
-.scrollStage.open .scrollBottom,
-.scrollStage.finished .scrollBottom{
-  transform:translateY(0);
-}
-
-/* TOP ROLLER STAYS IN ITS ORIGINAL TOP POSITION */
+/* TOP ROLLER MOVES UP */
 .scrollStage.open .scrollTop,
 .scrollStage.finished .scrollTop{
   transform:translateY(-4.2%);
 }
 
-/* FINISHED STATE */
+/* BOTTOM ROLLER MOVES DOWN */
+.scrollStage.open .scrollBottom,
+.scrollStage.finished .scrollBottom{
+  transform:translateY(0);
+}
+
+/* End state: allow full scroll to display */
 .scrollStage.finished{
-  height:var(--fullH,600px);
   overflow:visible;
 }
 
@@ -659,7 +667,7 @@ function createDots(){
   }
 }
 
-/* CSS SCROLL SETUP */
+/* SCROLL SETUP */
 const scrollSection=document.getElementById("scrollSection");
 const scrollStage=document.getElementById("scrollStage");
 
@@ -672,7 +680,7 @@ let scrollBusy=false;
 
 const ANIMATION_DURATION=7500;
 
-/* PREPARE ORIGINAL IMAGE DIMENSIONS */
+/* SET ORIGINAL IMAGE DIMENSIONS */
 function prepareScroll(){
   if(!document.getElementById("mainSite").classList.contains("visible"))return;
   if(!scrollSource.complete||!scrollSource.naturalWidth)return;
@@ -685,17 +693,10 @@ function prepareScroll(){
   const fullHeight=stageWidth*
     (scrollSource.naturalHeight/scrollSource.naturalWidth);
 
-  const closedHeight=window.innerWidth<=600?100:110;
+  /* Closed stage is sized around the roller crop height */
+  const closedHeight=fullHeight*.076;
 
   scrollStage.style.setProperty("--fullH",fullHeight+"px");
-
-  /* Bottom roller is moved up to overlap the top roller
-     while the scroll is closed. */
-  scrollStage.style.setProperty(
-    "--closedShift",
-    (closedHeight-fullHeight*0.882)+"px"
-  );
-
   scrollStage.style.height=closedHeight+"px";
 
   scrollPrepared=true;
@@ -710,8 +711,11 @@ function openScroll(){
 
   scrollStage.classList.remove("finished","open");
 
-  const closedHeight=window.innerWidth<=600?100:110;
-  scrollStage.style.height=closedHeight+"px";
+  const fullHeight=parseFloat(
+    getComputedStyle(scrollStage).getPropertyValue("--fullH")
+  );
+
+  scrollStage.style.height=(fullHeight*.076)+"px";
 
   void scrollStage.offsetHeight;
 
