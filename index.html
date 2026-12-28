@@ -61,7 +61,7 @@ body{
   position:relative;
 }
 
-/* SILK BACKGROUND - UNCHANGED */
+/* SILK BACKGROUND */
 
 #silkBackground{
   position:fixed;
@@ -249,67 +249,48 @@ body{
   object-fit:contain;
 }
 
-/* SCROLL FULL SCREEN */
+/* NEW SCROLL SECTION */
 
 .scrollSection{
   position:relative;
   width:100%;
-  height:100vh;
-  height:100svh;
   min-height:100vh;
+  min-height:100svh;
+
   display:flex;
   justify-content:center;
   align-items:center;
+
   margin:0;
-  padding:0;
+  padding:30px 0;
+
   overflow:visible;
   background:transparent;
 }
 
-/* SCROLL STAGE */
+/* CLOSED SCROLL */
 
-.scrollStage{
+.scrollReveal{
   position:relative;
+
   width:92%;
   max-width:700px;
-  height:130px;
+
+  height:125px;
+
   margin:0 auto;
 
   overflow:hidden;
-  isolation:isolate;
-
-  --roller-height:72px;
-
-  will-change:height;
 
   transition:
-    height 11s cubic-bezier(.22,.61,.36,1);
+    height 9s cubic-bezier(.22,.61,.36,1);
 }
 
-/* FINAL ORIGINAL IMAGE */
+/* ONE ORIGINAL IMAGE ONLY */
 
-.scrollImage{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:auto;
+.scrollReveal img{
   display:block;
 
-  opacity:0;
-  z-index:10;
-
-  pointer-events:none;
-  backface-visibility:hidden;
-
-  transform:translateZ(0);
-
-  transition:opacity 1.4s ease;
-}
-
-/* PAPER REVEAL LAYER */
-
-.scrollPaper{
   position:absolute;
   top:0;
   left:0;
@@ -317,137 +298,30 @@ body{
   width:100%;
   height:auto;
 
-  display:block;
+  max-width:none;
 
-  opacity:0;
-  z-index:2;
+  object-fit:contain;
 
-  pointer-events:none;
-  backface-visibility:hidden;
+  clip-path:inset(43% 0 43% 0);
 
   transform:translateZ(0);
 
-  clip-path:inset(11.5% 11% 88.5% 11%);
-
-  transition:
-    clip-path 11s cubic-bezier(.22,.61,.36,1),
-    opacity 1s ease;
-}
-
-/* TOP ROLLER */
-
-.rollerTop{
-  position:absolute;
-  top:0;
-  left:0;
-
-  width:100%;
-  height:72px;
-
-  z-index:6;
-
-  background-image:url("scroll.PNG");
-  background-repeat:no-repeat;
-  background-size:100% auto;
-  background-position:top center;
-
-  filter:drop-shadow(0 3px 4px rgba(60,20,10,.3));
-
   backface-visibility:hidden;
-  transform:translateZ(0);
-
-  will-change:transform;
 
   transition:
-    transform 11s cubic-bezier(.22,.61,.36,1);
-}
-
-/* BOTTOM ROLLER */
-
-.rollerBottom{
-  position:absolute;
-  left:0;
-  top:58px;
-
-  width:100%;
-  height:72px;
-
-  z-index:7;
-
-  background-image:url("scroll.PNG");
-  background-repeat:no-repeat;
-  background-size:100% auto;
-  background-position:bottom center;
-
-  filter:drop-shadow(0 3px 4px rgba(60,20,10,.3));
-
-  backface-visibility:hidden;
-  transform:translateZ(0);
-
-  will-change:top;
-
-  transition:
-    top 11s cubic-bezier(.22,.61,.36,1);
+    clip-path 9s cubic-bezier(.22,.61,.36,1);
 }
 
 /* OPEN STATE */
 
-.scrollStage.open{
-  height:var(--scroll-full-height);
-  overflow:hidden;
+.scrollReveal.open{
+  height:var(--scrollHeight);
 }
 
-/* PAPER OPENS FROM CENTER */
+/* TOP AND BOTTOM PAPER / ROLLER AREA REVEAL */
 
-.scrollStage.open .scrollPaper{
-  opacity:1;
-  clip-path:inset(11.5% 11% 11.5% 11%);
-}
-
-/* TOP ROLLER MOVES UP */
-
-.scrollStage.open .rollerTop{
-  transform:translateY(-10px);
-}
-
-/* BOTTOM ROLLER MOVES DOWN */
-
-.scrollStage.open .rollerBottom{
-  top:calc(var(--scroll-full-height) - var(--roller-height));
-}
-
-/* FINISHED OPEN SCROLL */
-
-.scrollStage.finished{
-  height:var(--scroll-full-height);
-  overflow:visible;
-}
-
-/* FINAL IMAGE FADES IN */
-
-.scrollStage.finished .scrollImage{
-  position:relative;
-  top:auto;
-  left:auto;
-
-  opacity:1;
-  z-index:10;
-}
-
-/* REVEAL LAYER FADES OUT */
-
-.scrollStage.finished .scrollPaper{
-  opacity:0;
-  transition:opacity 1.4s ease;
-}
-
-/* HIDE ROLLERS AFTER FINAL IMAGE */
-
-.scrollStage.finished .rollerTop,
-.scrollStage.finished .rollerBottom{
-  opacity:0;
-  pointer-events:none;
-  transition:opacity 1.4s ease;
+.scrollReveal.open img{
+  clip-path:inset(0 0 0 0);
 }
 
 /* GOLD FRAME */
@@ -602,19 +476,9 @@ body{
 
 @media(max-width:600px){
 
-  .scrollStage{
+  .scrollReveal{
     width:94%;
-    height:110px;
-    --roller-height:58px;
-  }
-
-  .rollerTop,
-  .rollerBottom{
-    height:58px;
-  }
-
-  .rollerBottom{
-    top:48px;
+    height:105px;
   }
 
   .longPicture{
@@ -637,14 +501,6 @@ body{
 
   .ending{
     padding:25px 10px 55px;
-  }
-}
-
-/* DESKTOP ROLLER HEIGHT */
-
-@media(min-width:601px){
-  .scrollStage{
-    --roller-height:72px;
   }
 }
 </style>
@@ -685,29 +541,17 @@ body{
       <img src="domb.PNG" alt="Dome">
     </section>
 
-    <!-- SCROLL PAGE -->
+    <!-- SCROLL -->
 
     <section class="scrollSection" id="scrollSection">
 
-      <div class="scrollStage" id="scrollStage">
+      <div class="scrollReveal" id="scrollReveal">
 
         <img
           src="scroll.PNG"
-          class="scrollImage"
-          id="scrollImage"
+          id="scrollImg"
           alt="Labbaik Ya Hussain Invitation Scroll"
         >
-
-        <img
-          src="scroll.PNG"
-          class="scrollPaper"
-          id="scrollPaper"
-          alt=""
-        >
-
-        <div class="rollerTop" id="rollerTop"></div>
-
-        <div class="rollerBottom" id="rollerBottom"></div>
 
       </div>
 
@@ -872,24 +716,20 @@ function createDots(){
   }
 }
 
-/* SCROLL OPENING */
+/* NEW SCROLL REVEAL */
 
 const scrollSection=document.getElementById("scrollSection");
-const scrollStage=document.getElementById("scrollStage");
-const scrollImage=document.getElementById("scrollImage");
-const scrollPaper=document.getElementById("scrollPaper");
-const rollerTop=document.getElementById("rollerTop");
-const rollerBottom=document.getElementById("rollerBottom");
+const scrollReveal=document.getElementById("scrollReveal");
+const scrollImg=document.getElementById("scrollImg");
 
 let scrollOpened=false;
-let scrollBusy=false;
 
 function openScroll(){
 
-  if(scrollOpened || scrollBusy)return;
+  if(scrollOpened)return;
 
-  if(!scrollImage.complete || !scrollImage.naturalWidth){
-    scrollImage.addEventListener("load",openScroll,{once:true});
+  if(!scrollImg.complete || !scrollImg.naturalWidth){
+    scrollImg.addEventListener("load",openScroll,{once:true});
     return;
   }
 
@@ -899,86 +739,39 @@ function openScroll(){
     return;
   }
 
-  scrollBusy=true;
+  scrollOpened=true;
+
+  /* CALCULATE FULL ORIGINAL IMAGE HEIGHT */
 
   const fullHeight=
-    scrollImage.naturalHeight*
-    (scrollStage.clientWidth/scrollImage.naturalWidth);
+    scrollImg.naturalHeight*
+    (scrollReveal.clientWidth/scrollImg.naturalWidth);
 
-  const rollerHeight=
-    window.innerWidth<=600 ? 58 : 72;
-
-  scrollStage.style.setProperty(
-    "--scroll-full-height",
+  scrollReveal.style.setProperty(
+    "--scrollHeight",
     fullHeight+"px"
   );
 
-  scrollStage.style.setProperty(
-    "--roller-height",
-    rollerHeight+"px"
-  );
+  /* FORCE CLOSED STATE BEFORE OPENING */
 
-  /* RESET ROLLERS */
+  scrollReveal.classList.remove("open");
 
-  rollerTop.style.transform="translateY(0)";
-  rollerBottom.style.top=
-    window.innerWidth<=600 ? "48px" : "58px";
+  void scrollReveal.offsetHeight;
 
-  /* RESET CLOSED STAGE */
-
-  scrollStage.classList.remove("finished");
-  scrollStage.classList.remove("open");
-
-  scrollStage.style.height=
-    window.innerWidth<=600 ? "110px" : "130px";
-
-  scrollImage.style.opacity="0";
-
-  scrollPaper.style.opacity="0";
-  scrollPaper.style.clipPath=
-    "inset(11.5% 11% 88.5% 11%)";
-
-  void scrollStage.offsetHeight;
-
-  /* OPEN ANIMATION */
+  /* OPEN PAPER / TOP / BOTTOM REVEAL */
 
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=>{
-
-      scrollStage.classList.add("open");
-
-      scrollPaper.style.opacity="1";
-      scrollPaper.style.clipPath=
-        "inset(11.5% 11% 11.5% 11%)";
-
-      rollerTop.style.transform="translateY(-10px)";
-
-      rollerBottom.style.top=
-        "calc(var(--scroll-full-height) - var(--roller-height))";
-
+      scrollReveal.classList.add("open");
     });
   });
-
-  /* FINISH OPENING AND SHOW ORIGINAL IMAGE */
-
-  setTimeout(()=>{
-
-    scrollStage.classList.add("finished");
-    scrollStage.classList.remove("open");
-
-    scrollStage.style.height="auto";
-
-    scrollBusy=false;
-    scrollOpened=true;
-
-  },11500);
 }
 
-/* CHECK SCROLL POSITION */
+/* CHECK WHEN SCROLL PAGE IS REACHED */
 
 function checkScrollPosition(){
 
-  if(scrollOpened || scrollBusy)return;
+  if(scrollOpened)return;
 
   const rect=scrollSection.getBoundingClientRect();
 
