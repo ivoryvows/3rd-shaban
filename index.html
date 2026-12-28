@@ -227,8 +227,8 @@ body{
 .scrollSection{
   position:relative;
   width:100%;
-  height:100vh;
-  height:100svh;
+  min-height:100vh;
+  min-height:100svh;
   display:flex;
   justify-content:center;
   align-items:center;
@@ -238,103 +238,97 @@ body{
   background:transparent;
 }
 
-/* SCROLL STAGE */
+/* CLOSED SCROLL STAGE */
 .scrollStage{
   position:relative;
   width:92%;
   max-width:700px;
   height:110px;
   margin:0 auto;
-  overflow:visible;
-  isolation:isolate;
-}
-
-/* CANVAS PARTS */
-.scrollPart{
-  position:absolute;
-  display:block;
-  image-rendering:auto;
-}
-
-/* TOP ROLLER */
-.scrollTop{
-  left:4%;
-  width:92%;
-  top:0;
-  z-index:5;
-  height:var(--rodH,50px);
-  transform:translateY(0);
-}
-
-/* PAPER REVEAL */
-.paperReveal{
-  position:absolute;
-  left:12%;
-  top:var(--paperStart,50px);
-  width:76%;
-  height:0;
   overflow:hidden;
-  z-index:2;
-  transform-origin:top center;
-  box-shadow:0 3px 7px rgba(50,0,0,.12);
+  isolation:isolate;
+  transition:height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-.scrollPaper{
+/* ORIGINAL FULL IMAGE LAYERS */
+.scrollLayer{
+  position:absolute;
   left:0;
   top:0;
+  display:block;
   width:100%;
-  height:var(--paperH,400px);
+  height:var(--fullH,600px);
+  max-width:none;
+  object-fit:fill;
+  pointer-events:none;
 }
 
-/* BOTTOM ROLLER */
+/* TOP ROLLER
+   Original crop:
+   X 4%-96%
+   Y 4.2%-11.8%
+*/
+.scrollTop{
+  z-index:5;
+  clip-path:inset(4.2% 4% 88.2% 4%);
+  transform:translateY(-4.2%);
+}
+
+/* PAPER
+   Original crop:
+   X 12%-88%
+   Y 11.8%-88.2%
+*/
+.scrollPaper{
+  z-index:2;
+  clip-path:inset(11.8% 12% 11.8% 12%);
+  transform:scaleY(.015);
+  transform-origin:top center;
+  opacity:.15;
+  transition:
+    transform 7.5s cubic-bezier(.16,1,.3,1),
+    opacity 3s ease;
+}
+
+/* BOTTOM ROLLER
+   Original crop:
+   X 4%-96%
+   Y 88.2%-95.8%
+*/
 .scrollBottom{
-  left:4%;
-  width:92%;
-  top:var(--closedBottom,50px);
   z-index:6;
-  height:var(--rodH,50px);
+  clip-path:inset(88.2% 4% 4.2% 4%);
+  transform:translateY(calc(var(--closedShift,0px) - 88.2%));
 }
 
 /* OPENING */
 .scrollStage.open{
   height:var(--fullH,600px);
-  transition:height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-/* TOP ROLLER MOVES UP */
-.scrollStage.open .scrollTop{
-  transform:translateY(calc(-1 * var(--rodH,50px)));
-  transition:transform 7.5s cubic-bezier(.16,1,.3,1);
+/* PAPER UNFOLDS */
+.scrollStage.open .scrollPaper,
+.scrollStage.finished .scrollPaper{
+  transform:scaleY(1);
+  opacity:1;
 }
 
-/* PAPER UNFOLDS DOWN */
-.scrollStage.open .paperReveal{
-  height:var(--paperH,400px);
-  transition:height 7.5s cubic-bezier(.16,1,.3,1);
+/* BOTTOM ROLLER MOVES INTO ITS ORIGINAL POSITION */
+.scrollStage.open .scrollBottom,
+.scrollStage.finished .scrollBottom{
+  transform:translateY(0);
 }
 
-/* BOTTOM ROLLER MOVES DOWN */
-.scrollStage.open .scrollBottom{
-  top:var(--openBottom,550px);
-  transition:top 7.5s cubic-bezier(.16,1,.3,1);
+/* TOP ROLLER STAYS IN ITS ORIGINAL TOP POSITION */
+.scrollStage.open .scrollTop,
+.scrollStage.finished .scrollTop{
+  transform:translateY(-4.2%);
 }
 
-/* FINAL OPEN POSITION */
+/* FINISHED STATE */
 .scrollStage.finished{
   height:var(--fullH,600px);
   overflow:visible;
-}
-
-.scrollStage.finished .scrollTop{
-  transform:translateY(calc(-1 * var(--rodH,50px)));
-}
-
-.scrollStage.finished .paperReveal{
-  height:var(--paperH,400px);
-}
-
-.scrollStage.finished .scrollBottom{
-  top:var(--openBottom,550px);
 }
 
 /* GOLD FRAME */
@@ -500,16 +494,28 @@ body{
       <img src="domb.PNG" alt="Dome">
     </section>
 
-    <!-- SCROLL -->
+    <!-- CSS LAYERED SCROLL -->
     <section class="scrollSection" id="scrollSection">
       <div class="scrollStage" id="scrollStage">
-        <canvas class="scrollPart scrollTop" id="scrollTop"></canvas>
 
-        <div class="paperReveal" id="paperReveal">
-          <canvas class="scrollPart scrollPaper" id="scrollPaper"></canvas>
-        </div>
+        <img
+          class="scrollLayer scrollTop"
+          src="scroll.PNG"
+          alt=""
+        >
 
-        <canvas class="scrollPart scrollBottom" id="scrollBottom"></canvas>
+        <img
+          class="scrollLayer scrollPaper"
+          src="scroll.PNG"
+          alt=""
+        >
+
+        <img
+          class="scrollLayer scrollBottom"
+          src="scroll.PNG"
+          alt=""
+        >
+
       </div>
     </section>
 
@@ -653,13 +659,9 @@ function createDots(){
   }
 }
 
-/* SCROLL IMAGE ELEMENTS */
+/* CSS SCROLL SETUP */
 const scrollSection=document.getElementById("scrollSection");
 const scrollStage=document.getElementById("scrollStage");
-
-const topCanvas=document.getElementById("scrollTop");
-const paperCanvas=document.getElementById("scrollPaper");
-const bottomCanvas=document.getElementById("scrollBottom");
 
 const scrollSource=new Image();
 scrollSource.src="scroll.PNG";
@@ -667,88 +669,34 @@ scrollSource.src="scroll.PNG";
 let scrollPrepared=false;
 let scrollOpened=false;
 let scrollBusy=false;
-let userHasScrolled=false;
 
 const ANIMATION_DURATION=7500;
 
-/* DRAW CROPPED IMAGE */
-function drawCrop(canvas,source,x,y,w,h){
-  const ctx=canvas.getContext("2d");
-
-  canvas.width=Math.round(source.naturalWidth*w);
-  canvas.height=Math.round(source.naturalHeight*h);
-
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  ctx.drawImage(
-    source,
-    source.naturalWidth*x,
-    source.naturalHeight*y,
-    source.naturalWidth*w,
-    source.naturalHeight*h,
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
-}
-
-/* PREPARE CLOSED SCROLL */
+/* PREPARE ORIGINAL IMAGE DIMENSIONS */
 function prepareScroll(){
   if(!document.getElementById("mainSite").classList.contains("visible"))return;
   if(!scrollSource.complete||!scrollSource.naturalWidth)return;
   if(scrollOpened||scrollBusy)return;
 
   const stageWidth=scrollStage.getBoundingClientRect().width;
+
   if(stageWidth<=0)return;
 
-  const imageWidth=scrollSource.naturalWidth;
-  const imageHeight=scrollSource.naturalHeight;
-
-  const fullHeight=stageWidth*(imageHeight/imageWidth);
-
-  const rodY=0.042;
-  const rodHeight=0.076;
-
-  const paperY=0.118;
-  const paperHeight=0.764;
-
-  const rodDisplayHeight=fullHeight*rodHeight;
-  const paperDisplayHeight=fullHeight*paperHeight;
-
-  drawCrop(topCanvas,scrollSource,0.04,rodY,0.92,rodHeight);
-  drawCrop(paperCanvas,scrollSource,0.12,paperY,0.76,paperHeight);
-  drawCrop(bottomCanvas,scrollSource,0.04,0.882,0.92,rodHeight);
-
-  topCanvas.style.width="92%";
-  topCanvas.style.height=rodDisplayHeight+"px";
-
-  paperCanvas.style.width="100%";
-  paperCanvas.style.height=paperDisplayHeight+"px";
-
-  bottomCanvas.style.width="92%";
-  bottomCanvas.style.height=rodDisplayHeight+"px";
-
-  scrollStage.style.setProperty("--fullH",fullHeight+"px");
-  scrollStage.style.setProperty("--rodH",rodDisplayHeight+"px");
-  scrollStage.style.setProperty("--paperH",paperDisplayHeight+"px");
-  scrollStage.style.setProperty("--paperStart",rodDisplayHeight+"px");
+  const fullHeight=stageWidth*
+    (scrollSource.naturalHeight/scrollSource.naturalWidth);
 
   const closedHeight=window.innerWidth<=600?100:110;
 
+  scrollStage.style.setProperty("--fullH",fullHeight+"px");
+
+  /* Bottom roller is moved up to overlap the top roller
+     while the scroll is closed. */
+  scrollStage.style.setProperty(
+    "--closedShift",
+    (closedHeight-fullHeight*0.882)+"px"
+  );
+
   scrollStage.style.height=closedHeight+"px";
-
-  scrollStage.style.setProperty(
-    "--closedBottom",
-    (closedHeight-rodDisplayHeight)+"px"
-  );
-
-  scrollStage.style.setProperty(
-    "--openBottom",
-    (fullHeight-rodDisplayHeight)+"px"
-  );
-
-  bottomCanvas.style.top=(closedHeight-rodDisplayHeight)+"px";
 
   scrollPrepared=true;
 }
@@ -757,7 +705,6 @@ function prepareScroll(){
 function openScroll(){
   if(scrollOpened||scrollBusy)return;
   if(!scrollPrepared)return;
-  if(!userHasScrolled)return;
 
   scrollBusy=true;
 
@@ -765,12 +712,6 @@ function openScroll(){
 
   const closedHeight=window.innerWidth<=600?100:110;
   scrollStage.style.height=closedHeight+"px";
-
-  const rodHeight=parseFloat(
-    getComputedStyle(scrollStage).getPropertyValue("--rodH")
-  );
-
-  bottomCanvas.style.top=(closedHeight-rodHeight)+"px";
 
   void scrollStage.offsetHeight;
 
@@ -787,32 +728,23 @@ function openScroll(){
   },ANIMATION_DURATION);
 }
 
-/* DETECT WHEN SCROLL SECTION IS FULLY VISIBLE */
-function checkScrollPosition(){
-  if(scrollOpened||scrollBusy)return;
-  if(!scrollPrepared||!userHasScrolled)return;
+/* OPEN WHEN SCROLL SECTION ENTERS VIEW */
+const scrollObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(
+      entry.isIntersecting &&
+      entry.intersectionRatio>=0.65 &&
+      scrollPrepared &&
+      !scrollOpened &&
+      !scrollBusy &&
+      document.getElementById("mainSite").classList.contains("visible")
+    ){
+      openScroll();
+    }
+  });
+},{threshold:[0.65,0.8]});
 
-  const site=document.getElementById("mainSite");
-  if(!site.classList.contains("visible"))return;
-
-  const rect=scrollSection.getBoundingClientRect();
-
-  const viewportHeight=document.documentElement.clientHeight;
-
-  const visibleTop=Math.max(0,rect.top);
-  const visibleBottom=Math.min(viewportHeight,rect.bottom);
-  const visibleHeight=Math.max(0,visibleBottom-visibleTop);
-
-  if(visibleHeight>=rect.height-12){
-    openScroll();
-  }
-}
-
-/* USER SCROLL */
-window.addEventListener("scroll",()=>{
-  userHasScrolled=true;
-  checkScrollPosition();
-},{passive:true});
+scrollObserver.observe(scrollSection);
 
 /* IMAGE LOAD */
 scrollSource.onload=()=>{
@@ -826,7 +758,6 @@ window.addEventListener("resize",()=>{
 
     requestAnimationFrame(()=>{
       prepareScroll();
-      checkScrollPosition();
     });
   }
 });
