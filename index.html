@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -233,8 +234,8 @@ body{
 .scrollSection{
   position:relative;
   width:100%;
-  min-height:100vh;
-  min-height:100svh;
+  height:100vh;
+  height:100svh;
   display:flex;
   justify-content:center;
   align-items:center;
@@ -503,15 +504,12 @@ body{
 
       <div class="scrollStage" id="scrollStage">
 
-        <!-- TOP ROD -->
         <canvas class="scrollPart scrollTop" id="scrollTop"></canvas>
 
-        <!-- MIDDLE PAPER -->
         <div class="paperReveal" id="paperReveal">
           <canvas class="scrollPart scrollPaper" id="scrollPaper"></canvas>
         </div>
 
-        <!-- BOTTOM ROD -->
         <canvas class="scrollPart scrollBottom" id="scrollBottom"></canvas>
 
       </div>
@@ -568,12 +566,11 @@ const music=document.getElementById("music");
 const musicBtn=document.getElementById("musicBtn");
 const musicIcon=document.getElementById("musicIcon");
 
-let musicPlaying=false;
 let musicStarted=false;
 
 function updateMusicButton(){
-  musicPlaying=!music.paused;
-  musicBtn.classList.toggle("playing",musicPlaying);
+  const playing=!music.paused;
+  musicBtn.classList.toggle("playing",playing);
   musicIcon.innerHTML="♫";
 }
 
@@ -611,17 +608,17 @@ function openInvitation(){
   site.classList.add("visible");
   cover.classList.add("zoom");
 
-  requestAnimationFrame(()=>{
-    requestAnimationFrame(()=>{
-      prepareScroll();
-      checkScrollPosition();
-    });
-  });
-
   setTimeout(()=>cover.classList.add("hide"),1800);
   setTimeout(()=>cover.style.display="none",3900);
 
   createDots();
+
+  /* Scroll image prepares after the website becomes visible */
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      prepareScroll();
+    });
+  });
 }
 
 /* MUSIC BUTTON */
@@ -660,24 +657,9 @@ function createDots(){
   }
 }
 
-/* =====================================
-   SCROLL.PNG EXACT CROP COORDINATES
-   TOP ROD:    X 4%-96%, Y 4.2%-11.8%
-   PAPER:      X 12%-88%, Y 11.8%-88.2%
-   BOTTOM ROD: X 4%-96%, Y 88.2%-95.8%
-
-   CLOSED:
-   Both rods close together, paper hidden.
-
-   OPEN:
-   Top rod moves up.
-   Bottom rod moves down.
-   Middle paper reveals.
-===================================== */
-
+/* SCROLL IMAGE ELEMENTS */
 const scrollSection=document.getElementById("scrollSection");
 const scrollStage=document.getElementById("scrollStage");
-const paperReveal=document.getElementById("paperReveal");
 
 const topCanvas=document.getElementById("scrollTop");
 const paperCanvas=document.getElementById("scrollPaper");
@@ -692,9 +674,8 @@ let scrollBusy=false;
 
 const ANIMATION_DURATION=7500;
 
-/* DRAW EXACT IMAGE CROP */
+/* DRAW CROPPED IMAGE */
 function drawCrop(canvas,source,x,y,w,h){
-
   const ctx=canvas.getContext("2d");
 
   canvas.width=Math.round(source.naturalWidth*w);
@@ -715,38 +696,21 @@ function drawCrop(canvas,source,x,y,w,h){
   );
 }
 
-/* PREPARE SCROLL */
+/* PREPARE CLOSED SCROLL */
 function prepareScroll(){
 
-  if(!document.getElementById("mainSite").classList.contains("visible")){
-    return;
-  }
-
-  if(!scrollSource.complete||!scrollSource.naturalWidth){
-    return;
-  }
+  if(!document.getElementById("mainSite").classList.contains("visible"))return;
+  if(!scrollSource.complete||!scrollSource.naturalWidth)return;
+  if(scrollOpened||scrollBusy)return;
 
   const stageWidth=scrollStage.getBoundingClientRect().width;
-
-  if(stageWidth<=0){
-    requestAnimationFrame(prepareScroll);
-    return;
-  }
+  if(stageWidth<=0)return;
 
   const imageWidth=scrollSource.naturalWidth;
   const imageHeight=scrollSource.naturalHeight;
 
-  /*
-    Whole original image proportions:
-    Full height calculated from the source aspect ratio.
-  */
   const fullHeight=stageWidth*(imageHeight/imageWidth);
 
-  /*
-    Reference image crop:
-    Top rod y = 4.2% to 11.8%
-    Bottom rod y = 88.2% to 95.8%
-  */
   const rodY=0.042;
   const rodHeight=0.076;
 
@@ -756,37 +720,10 @@ function prepareScroll(){
   const rodDisplayHeight=fullHeight*rodHeight;
   const paperDisplayHeight=fullHeight*paperHeight;
 
-  /* TOP ROD CROP */
-  drawCrop(
-    topCanvas,
-    scrollSource,
-    0.04,
-    rodY,
-    0.92,
-    rodHeight
-  );
+  drawCrop(topCanvas,scrollSource,0.04,rodY,0.92,rodHeight);
+  drawCrop(paperCanvas,scrollSource,0.12,paperY,0.76,paperHeight);
+  drawCrop(bottomCanvas,scrollSource,0.04,0.882,0.92,rodHeight);
 
-  /* MIDDLE PAPER CROP */
-  drawCrop(
-    paperCanvas,
-    scrollSource,
-    0.12,
-    paperY,
-    0.76,
-    paperHeight
-  );
-
-  /* BOTTOM ROD CROP */
-  drawCrop(
-    bottomCanvas,
-    scrollSource,
-    0.04,
-    0.882,
-    0.92,
-    rodHeight
-  );
-
-  /* CANVAS SIZES */
   topCanvas.style.width="92%";
   topCanvas.style.height=rodDisplayHeight+"px";
 
@@ -796,16 +733,11 @@ function prepareScroll(){
   bottomCanvas.style.width="92%";
   bottomCanvas.style.height=rodDisplayHeight+"px";
 
-  /* OPEN SCROLL SIZE */
   scrollStage.style.setProperty("--fullH",fullHeight+"px");
   scrollStage.style.setProperty("--rodH",rodDisplayHeight+"px");
   scrollStage.style.setProperty("--paperH",paperDisplayHeight+"px");
   scrollStage.style.setProperty("--paperStart",rodDisplayHeight+"px");
 
-  /*
-    Closed state:
-    Both rods overlap/meet with the paper hidden.
-  */
   const closedHeight=window.innerWidth<=600?100:110;
 
   scrollStage.style.height=closedHeight+"px";
@@ -815,10 +747,6 @@ function prepareScroll(){
     (closedHeight-rodDisplayHeight)+"px"
   );
 
-  /*
-    Open state:
-    Bottom rod moves to original bottom position.
-  */
   scrollStage.style.setProperty(
     "--openBottom",
     (fullHeight-rodDisplayHeight)+"px"
@@ -829,23 +757,16 @@ function prepareScroll(){
   scrollPrepared=true;
 }
 
-/* OPEN SCROLL ANIMATION */
+/* OPEN ONLY WHEN SCROLL SECTION IS FULLY VISIBLE */
 function openScroll(){
 
   if(scrollOpened||scrollBusy)return;
-
-  if(!scrollPrepared){
-    prepareScroll();
-  }
-
   if(!scrollPrepared)return;
 
   const rect=scrollSection.getBoundingClientRect();
 
-  if(rect.top>window.innerHeight*0.35 ||
-     rect.bottom<window.innerHeight*0.4){
-    return;
-  }
+  /* Entire scroll section must be inside the viewport */
+  if(rect.top<0 || rect.bottom>window.innerHeight)return;
 
   scrollBusy=true;
 
@@ -855,89 +776,70 @@ function openScroll(){
 
   scrollStage.style.height=closedHeight+"px";
 
-  bottomCanvas.style.top=
-    (closedHeight-parseFloat(
-      getComputedStyle(scrollStage).getPropertyValue("--rodH")
-    ))+"px";
+  const rodHeight=parseFloat(
+    getComputedStyle(scrollStage).getPropertyValue("--rodH")
+  );
 
-  /* Register closed position first */
+  bottomCanvas.style.top=(closedHeight-rodHeight)+"px";
+
+  /* Force browser to register closed position */
   void scrollStage.offsetHeight;
 
-  /* Animate rollers and paper */
+  /* Start opening animation */
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=>{
       scrollStage.classList.add("open");
     });
   });
 
-  /* Animation complete */
   setTimeout(()=>{
-
     scrollStage.classList.add("finished");
     scrollStage.classList.remove("open");
 
     scrollBusy=false;
     scrollOpened=true;
-
   },ANIMATION_DURATION);
 }
 
-/* CHECK WHEN SCROLL PAGE IS VISIBLE */
+/* CHECK SECTION POSITION */
 function checkScrollPosition(){
 
   if(scrollOpened||scrollBusy)return;
-
-  if(!document.getElementById("mainSite").classList.contains("visible")){
-    return;
-  }
-
-  if(!scrollPrepared){
-    prepareScroll();
-  }
-
   if(!scrollPrepared)return;
+
+  const site=document.getElementById("mainSite");
+  if(!site.classList.contains("visible"))return;
 
   const rect=scrollSection.getBoundingClientRect();
 
-  if(rect.top<window.innerHeight*0.35 &&
-     rect.bottom>window.innerHeight*0.4){
+  /* Full section is visible, then open */
+  if(rect.top>=0 && rect.bottom<=window.innerHeight){
     openScroll();
   }
 }
 
-/* SCROLL TRIGGER */
+/* SCROLL EVENT */
 window.addEventListener("scroll",checkScrollPosition,{passive:true});
+
+/* IMAGE LOAD */
+scrollSource.onload=()=>{
+  prepareScroll();
+  checkScrollPosition();
+};
 
 /* RESIZE */
 window.addEventListener("resize",()=>{
 
   if(!scrollOpened&&!scrollBusy){
-
     scrollPrepared=false;
 
     requestAnimationFrame(()=>{
       prepareScroll();
       checkScrollPosition();
     });
-
   }
 
 });
-
-/* IMAGE LOADED */
-scrollSource.onload=()=>{
-
-  if(document.getElementById("mainSite").classList.contains("visible")){
-    prepareScroll();
-    checkScrollPosition();
-  }
-
-};
-
-/* IMAGE LOAD ERROR */
-scrollSource.onerror=()=>{
-  console.error("scroll.PNG not found. Please check file name.");
-};
 
 /* VIDEO PLAYBACK WHEN VISIBLE */
 document.querySelectorAll("video").forEach(video=>{
