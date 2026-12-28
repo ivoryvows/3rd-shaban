@@ -244,7 +244,7 @@ body{
   background:transparent;
 }
 
-/* THREE PART CROPPED SCROLL */
+/* SCROLL STAGE */
 .scrollStage{
   position:relative;
   width:92%;
@@ -253,72 +253,79 @@ body{
   margin:0 auto;
   overflow:hidden;
   isolation:isolate;
-  transition:height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-/* CANVAS PARTS */
+/* ALL CANVAS PARTS */
 .scrollPart{
   position:absolute;
-  left:0;
   display:block;
-  width:100%;
   pointer-events:none;
 }
 
-/* TOP ROLLER */
+/* TOP ROD */
 .scrollTop{
+  left:4%;
+  width:92%;
   top:0;
   z-index:5;
+  height:var(--rodH,50px);
 }
 
-/* PAPER REVEAL */
+/* MIDDLE PAPER */
 .paperReveal{
   position:absolute;
-  left:0;
-  top:var(--rollerH,0px);
-  width:100%;
+  left:12%;
+  top:var(--paperStart,50px);
+  width:76%;
   height:0;
   overflow:hidden;
   z-index:2;
-  transition:height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
 .scrollPaper{
+  left:0;
   top:0;
+  width:100%;
+  height:var(--paperH,400px);
 }
 
-/* BOTTOM ROLLER */
+/* BOTTOM ROD */
 .scrollBottom{
-  top:var(--closedBottom,0px);
+  left:4%;
+  width:92%;
+  top:var(--closedBottom,50px);
   z-index:6;
-  transition:top 7.5s cubic-bezier(.16,1,.3,1);
+  height:var(--rodH,50px);
 }
 
-/* OPEN STATE */
+/* OPEN ANIMATION */
 .scrollStage.open{
-  height:var(--fullH,110px);
+  height:var(--fullH,600px);
+  transition:height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
 .scrollStage.open .paperReveal{
-  height:var(--paperH,0px);
+  height:var(--paperH,400px);
+  transition:height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
 .scrollStage.open .scrollBottom{
-  top:var(--openBottom,0px);
+  top:var(--openBottom,550px);
+  transition:top 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-/* FINISHED STATE */
+/* FINISHED */
 .scrollStage.finished{
-  height:var(--fullH,110px);
+  height:var(--fullH,600px);
   overflow:visible;
 }
 
 .scrollStage.finished .paperReveal{
-  height:var(--paperH,0px);
+  height:var(--paperH,400px);
 }
 
 .scrollStage.finished .scrollBottom{
-  top:var(--openBottom,0px);
+  top:var(--openBottom,550px);
 }
 
 /* GOLD FRAME */
@@ -432,9 +439,9 @@ body{
 
 /* MOBILE */
 @media(max-width:600px){
+
   .scrollStage{
     width:94%;
-    height:100px;
   }
 
   .longPicture{
@@ -491,20 +498,20 @@ body{
       <img src="domb.PNG" alt="Dome">
     </section>
 
-    <!-- SCROLL PAGE -->
+    <!-- SCROLL -->
     <section class="scrollSection" id="scrollSection">
 
       <div class="scrollStage" id="scrollStage">
 
-        <!-- TOP ROLLER -->
+        <!-- TOP ROD -->
         <canvas class="scrollPart scrollTop" id="scrollTop"></canvas>
 
-        <!-- PAPER BODY -->
+        <!-- MIDDLE PAPER -->
         <div class="paperReveal" id="paperReveal">
           <canvas class="scrollPart scrollPaper" id="scrollPaper"></canvas>
         </div>
 
-        <!-- BOTTOM ROLLER -->
+        <!-- BOTTOM ROD -->
         <canvas class="scrollPart scrollBottom" id="scrollBottom"></canvas>
 
       </div>
@@ -604,11 +611,6 @@ function openInvitation(){
   site.classList.add("visible");
   cover.classList.add("zoom");
 
-  /*
-    IMPORTANT FIX:
-    Site must become visible before canvas sizing.
-    Wait for browser layout, then prepare the scroll.
-  */
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=>{
       prepareScroll();
@@ -659,14 +661,18 @@ function createDots(){
 }
 
 /* =====================================
-   REAL THREE-PART SCROLL CROPPING
-   TOP ROLLER + PAPER + BOTTOM ROLLER
+   SCROLL.PNG EXACT CROP COORDINATES
+   TOP ROD:    X 4%-96%, Y 4.2%-11.8%
+   PAPER:      X 12%-88%, Y 11.8%-88.2%
+   BOTTOM ROD: X 4%-96%, Y 88.2%-95.8%
 
-   FIXED:
-   - Does not prepare while website is hidden
-   - Waits until image and layout are ready
-   - Resizes canvases after viewport changes
-   - Rechecks scroll trigger after site opens
+   CLOSED:
+   Both rods close together, paper hidden.
+
+   OPEN:
+   Top rod moves up.
+   Bottom rod moves down.
+   Middle paper reveals.
 ===================================== */
 
 const scrollSection=document.getElementById("scrollSection");
@@ -680,54 +686,46 @@ const bottomCanvas=document.getElementById("scrollBottom");
 const scrollSource=new Image();
 scrollSource.src="scroll.PNG";
 
+let scrollPrepared=false;
 let scrollOpened=false;
 let scrollBusy=false;
-let scrollPrepared=false;
 
-const ROLLER_RATIO=0.12;
 const ANIMATION_DURATION=7500;
 
-/* DRAW ONE CROPPED IMAGE PART */
-function drawCrop(canvas,source,sourceY,sourceHeight,displayHeight){
+/* DRAW EXACT IMAGE CROP */
+function drawCrop(canvas,source,x,y,w,h){
 
   const ctx=canvas.getContext("2d");
 
-  if(!ctx)return;
-
-  canvas.width=source.naturalWidth;
-  canvas.height=Math.max(1,Math.round(sourceHeight));
-
-  canvas.style.width="100%";
-  canvas.style.height=displayHeight+"px";
+  canvas.width=Math.round(source.naturalWidth*w);
+  canvas.height=Math.round(source.naturalHeight*h);
 
   ctx.clearRect(0,0,canvas.width,canvas.height);
 
   ctx.drawImage(
     source,
-    0,sourceY,
-    source.naturalWidth,sourceHeight,
-    0,0,
-    canvas.width,canvas.height
+    source.naturalWidth*x,
+    source.naturalHeight*y,
+    source.naturalWidth*w,
+    source.naturalHeight*h,
+    0,
+    0,
+    canvas.width,
+    canvas.height
   );
 }
 
-/* PREPARE THREE SLICES FROM ORIGINAL PNG */
+/* PREPARE SCROLL */
 function prepareScroll(){
 
-  /* Do not prepare while website is display:none */
   if(!document.getElementById("mainSite").classList.contains("visible")){
     return;
   }
 
-  /* Wait for the source image */
   if(!scrollSource.complete||!scrollSource.naturalWidth){
     return;
   }
 
-  /*
-    Measure only after site is visible.
-    If width is still zero, try again on next frame.
-  */
   const stageWidth=scrollStage.getBoundingClientRect().width;
 
   if(stageWidth<=0){
@@ -735,79 +733,107 @@ function prepareScroll(){
     return;
   }
 
-  const originalWidth=scrollSource.naturalWidth;
-  const originalHeight=scrollSource.naturalHeight;
+  const imageWidth=scrollSource.naturalWidth;
+  const imageHeight=scrollSource.naturalHeight;
 
-  const fullHeight=stageWidth*(originalHeight/originalWidth);
+  /*
+    Whole original image proportions:
+    Full height calculated from the source aspect ratio.
+  */
+  const fullHeight=stageWidth*(imageHeight/imageWidth);
 
-  /* Top and bottom roller crop sizes */
-  const rollerSourceHeight=originalHeight*ROLLER_RATIO;
+  /*
+    Reference image crop:
+    Top rod y = 4.2% to 11.8%
+    Bottom rod y = 88.2% to 95.8%
+  */
+  const rodY=0.042;
+  const rodHeight=0.076;
 
-  /* Middle paper crop */
-  const paperSourceY=rollerSourceHeight;
-  const paperSourceHeight=originalHeight-(rollerSourceHeight*2);
+  const paperY=0.118;
+  const paperHeight=0.764;
 
-  const rollerDisplayHeight=fullHeight*ROLLER_RATIO;
-  const paperDisplayHeight=fullHeight-(rollerDisplayHeight*2);
+  const rodDisplayHeight=fullHeight*rodHeight;
+  const paperDisplayHeight=fullHeight*paperHeight;
 
-  /* TOP ROLLER */
+  /* TOP ROD CROP */
   drawCrop(
     topCanvas,
     scrollSource,
-    0,
-    rollerSourceHeight,
-    rollerDisplayHeight
+    0.04,
+    rodY,
+    0.92,
+    rodHeight
   );
 
-  /* PAPER */
+  /* MIDDLE PAPER CROP */
   drawCrop(
     paperCanvas,
     scrollSource,
-    paperSourceY,
-    paperSourceHeight,
-    paperDisplayHeight
+    0.12,
+    paperY,
+    0.76,
+    paperHeight
   );
 
-  /* BOTTOM ROLLER */
+  /* BOTTOM ROD CROP */
   drawCrop(
     bottomCanvas,
     scrollSource,
-    originalHeight-rollerSourceHeight,
-    rollerSourceHeight,
-    rollerDisplayHeight
+    0.04,
+    0.882,
+    0.92,
+    rodHeight
   );
 
-  /* Set final open dimensions */
-  scrollStage.style.setProperty("--fullH",fullHeight+"px");
-  scrollStage.style.setProperty("--rollerH",rollerDisplayHeight+"px");
-  scrollStage.style.setProperty("--paperH",paperDisplayHeight+"px");
+  /* CANVAS SIZES */
+  topCanvas.style.width="92%";
+  topCanvas.style.height=rodDisplayHeight+"px";
 
+  paperCanvas.style.width="100%";
+  paperCanvas.style.height=paperDisplayHeight+"px";
+
+  bottomCanvas.style.width="92%";
+  bottomCanvas.style.height=rodDisplayHeight+"px";
+
+  /* OPEN SCROLL SIZE */
+  scrollStage.style.setProperty("--fullH",fullHeight+"px");
+  scrollStage.style.setProperty("--rodH",rodDisplayHeight+"px");
+  scrollStage.style.setProperty("--paperH",paperDisplayHeight+"px");
+  scrollStage.style.setProperty("--paperStart",rodDisplayHeight+"px");
+
+  /*
+    Closed state:
+    Both rods overlap/meet with the paper hidden.
+  */
   const closedHeight=window.innerWidth<=600?100:110;
 
-  /* Closed position: rollers close together */
+  scrollStage.style.height=closedHeight+"px";
+
   scrollStage.style.setProperty(
     "--closedBottom",
-    (closedHeight-rollerDisplayHeight)+"px"
+    (closedHeight-rodDisplayHeight)+"px"
   );
 
-  /* Open position: bottom roller moves to its original location */
+  /*
+    Open state:
+    Bottom rod moves to original bottom position.
+  */
   scrollStage.style.setProperty(
     "--openBottom",
-    (fullHeight-rollerDisplayHeight)+"px"
+    (fullHeight-rodDisplayHeight)+"px"
   );
 
-  scrollStage.style.height=closedHeight+"px";
-  bottomCanvas.style.top=(closedHeight-rollerDisplayHeight)+"px";
+  bottomCanvas.style.top=(closedHeight-rodDisplayHeight)+"px";
 
   scrollPrepared=true;
 }
 
-/* OPEN THE SCROLL */
+/* OPEN SCROLL ANIMATION */
 function openScroll(){
 
   if(scrollOpened||scrollBusy)return;
 
-  /* Prepare now if not ready */
   if(!scrollPrepared){
     prepareScroll();
   }
@@ -831,20 +857,20 @@ function openScroll(){
 
   bottomCanvas.style.top=
     (closedHeight-parseFloat(
-      getComputedStyle(scrollStage).getPropertyValue("--rollerH")
+      getComputedStyle(scrollStage).getPropertyValue("--rodH")
     ))+"px";
 
-  /* Let browser register the closed position */
+  /* Register closed position first */
   void scrollStage.offsetHeight;
 
-  /* Start the opening animation */
+  /* Animate rollers and paper */
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=>{
       scrollStage.classList.add("open");
     });
   });
 
-  /* Finish animation */
+  /* Animation complete */
   setTimeout(()=>{
 
     scrollStage.classList.add("finished");
@@ -856,7 +882,7 @@ function openScroll(){
   },ANIMATION_DURATION);
 }
 
-/* CHECK WHETHER SCROLL SECTION IS IN VIEW */
+/* CHECK WHEN SCROLL PAGE IS VISIBLE */
 function checkScrollPosition(){
 
   if(scrollOpened||scrollBusy)return;
@@ -879,10 +905,10 @@ function checkScrollPosition(){
   }
 }
 
-/* SCROLL EVENT */
+/* SCROLL TRIGGER */
 window.addEventListener("scroll",checkScrollPosition,{passive:true});
 
-/* RESIZE HANDLING */
+/* RESIZE */
 window.addEventListener("resize",()=>{
 
   if(!scrollOpened&&!scrollBusy){
@@ -898,7 +924,7 @@ window.addEventListener("resize",()=>{
 
 });
 
-/* PREPARE IMAGE AFTER LOAD */
+/* IMAGE LOADED */
 scrollSource.onload=()=>{
 
   if(document.getElementById("mainSite").classList.contains("visible")){
@@ -908,9 +934,9 @@ scrollSource.onload=()=>{
 
 };
 
-/* HANDLE IMAGE LOAD ERROR */
+/* IMAGE LOAD ERROR */
 scrollSource.onerror=()=>{
-  console.error("scroll.PNG could not be loaded. Check the filename and file path.");
+  console.error("scroll.PNG not found. Please check file name.");
 };
 
 /* VIDEO PLAYBACK WHEN VISIBLE */
