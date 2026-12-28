@@ -62,7 +62,7 @@ body{
   position:relative;
 }
 
-/* SINGLE SHARP SILK BACKGROUND */
+/* SILK BACKGROUND */
 
 #silkBackground{
   position:fixed;
@@ -281,10 +281,8 @@ body{
   transition:height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-/* PAPER IMAGE
-   ONLY THE MIDDLE PAPER CROP IS VISIBLE
-   ROLLER PARTS ARE CUT OFF TO PREVENT GHOSTING
-*/
+/* FULL SCROLL IMAGE
+   NO CLIP-PATH: KEEP ORIGINAL TOP, PAPER AND BOTTOM */
 
 .scrollImage{
   position:absolute;
@@ -296,12 +294,8 @@ body{
   opacity:0;
   z-index:1;
   pointer-events:none;
-
-  clip-path:inset(11.8% 12% 11.8% 12%);
-
   backface-visibility:hidden;
   transform:translateZ(0);
-
   transition:opacity 1.6s ease;
 }
 
@@ -364,13 +358,13 @@ body{
   overflow:hidden;
 }
 
-/* PAPER REVEALS */
+/* FULL IMAGE REVEALS */
 
 .scrollStage.open .scrollImage{
   opacity:1;
 }
 
-/* TOP ROLLER MOVES UP AND FADES */
+/* TOP ROLLER MOVES UP */
 
 .scrollStage.open .rollerTop{
   opacity:0;
@@ -378,10 +372,10 @@ body{
   pointer-events:none;
 }
 
-/* BOTTOM ROLLER MOVES DOWN AND FADES */
+/* BOTTOM ROLLER MOVES DOWN */
 
 .scrollStage.open .rollerBottom{
-  top:calc(var(--scroll-full-height) - 72px);
+  top:calc(var(--scroll-full-height) - var(--roller-height));
   opacity:0;
   pointer-events:none;
 }
@@ -560,6 +554,7 @@ body{
   .scrollStage{
     width:94%;
     height:100px;
+    --roller-height:58px;
   }
 
   .rollerTop,
@@ -591,6 +586,14 @@ body{
 
   .ending{
     padding:25px 10px 55px;
+  }
+}
+
+/* DESKTOP ROLLER HEIGHT */
+
+@media(min-width:601px){
+  .scrollStage{
+    --roller-height:72px;
   }
 }
 </style>
@@ -821,8 +824,6 @@ const rollerBottom=document.getElementById("rollerBottom");
 let scrollOpened=false;
 let scrollBusy=false;
 
-/* OPEN WHEN SCROLL SECTION IS REACHED */
-
 function openScroll(){
 
   if(scrollOpened||scrollBusy)return;
@@ -844,16 +845,24 @@ function openScroll(){
     scrollImage.naturalHeight*
     (scrollStage.clientWidth/scrollImage.naturalWidth);
 
+  const rollerHeight=
+    window.innerWidth<=600?58:72;
+
   scrollStage.style.setProperty(
     "--scroll-full-height",
     fullHeight+"px"
   );
 
-  rollerBottom.style.top="calc("+fullHeight+"px - 72px)";
+  scrollStage.style.setProperty(
+    "--roller-height",
+    rollerHeight+"px"
+  );
+
+  rollerBottom.style.top=
+    "calc("+fullHeight+"px - "+rollerHeight+"px)";
 
   scrollStage.classList.remove("finished");
 
-  /* ONLY THE PAPER CROP APPEARS */
   scrollImage.style.opacity="1";
 
   void scrollStage.offsetHeight;
