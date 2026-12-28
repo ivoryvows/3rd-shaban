@@ -126,11 +126,11 @@ body{
   transition:height 7.5s cubic-bezier(.16,1,.3,1);
 }
 
-/* FULL SCROLL IMAGE: HIDDEN UNTIL ROLLERS HAVE MOVED */
+/* FULL SCROLL ARTWORK: VISIBLE FROM THE START, REVEALED BY STAGE CLIPPING */
 .scrollImage{
   position:absolute;top:0;left:0;width:100%;height:auto;display:block;
-  opacity:0;z-index:1;pointer-events:none;
-  transition:opacity 1.2s ease;
+  opacity:1;z-index:1;pointer-events:none;
+  transition:none;
 }
 
 /* TOP ROLLER */
@@ -152,8 +152,9 @@ body{
   transition:top 7.5s cubic-bezier(.16,1,.3,1),opacity 2.5s ease;
 }
 
-/* OPENING: IMAGE REMAINS HIDDEN WHILE ROLLER DUPLICATES MOVE */
+/* REAL OPENING: THE STAGE CLIPS AND REVEALS THE PAPER AS IT EXPANDS */
 .scrollStage.open{height:var(--scroll-full-height);overflow:hidden}
+.scrollStage.open .scrollImage{opacity:1}
 .scrollStage.open .rollerTop{opacity:0;transform:translateY(-25px);pointer-events:none}
 .scrollStage.open .rollerBottom{
   top:calc(var(--scroll-full-height) - 72px);opacity:0;pointer-events:none;
@@ -384,11 +385,10 @@ function createDots(){
   }
 }
 
-/* SCROLL OPENING */
+/* SCROLL OPENING — REAL PAPER REVEAL, NOT A FADE */
 const scrollSection=document.getElementById("scrollSection");
 const scrollStage=document.getElementById("scrollStage");
 const scrollImage=document.getElementById("scrollImage");
-const rollerBottom=document.getElementById("rollerBottom");
 let scrollOpened=false;
 let scrollBusy=false;
 
@@ -404,37 +404,30 @@ function openScroll(){
   if(rect.top>10||rect.bottom<window.innerHeight*0.85)return;
 
   scrollBusy=true;
-
   const fullHeight=scrollImage.naturalHeight*(scrollStage.clientWidth/scrollImage.naturalWidth);
   scrollStage.style.setProperty("--scroll-full-height",fullHeight+"px");
 
-  /* Start the lower roller at its closed position */
-  rollerBottom.style.top=window.innerWidth<=600?"42px":"48px";
-  scrollStage.classList.remove("finished");
+  /* Reset to the closed size and closed roller position before animation */
+  scrollStage.classList.remove("finished","open");
   scrollStage.style.height=window.innerWidth<=600?"100px":"118px";
-
-  /* Keep the full scroll image hidden to avoid duplicate/blurred rollers */
-  scrollImage.style.opacity="0";
+  scrollImage.style.opacity="1";
   void scrollStage.offsetHeight;
 
+  /* Expand the clipped stage: the scroll artwork is uncovered from top to bottom */
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=>{
       scrollStage.classList.add("open");
     });
   });
 
-  /* Reveal the clean full scroll only after the roller movement is nearly done */
-  setTimeout(()=>{
-    scrollImage.style.opacity="1";
-  },6500);
-
+  /* Keep the opened scroll in the document after the roller animation finishes */
   setTimeout(()=>{
     scrollStage.classList.add("finished");
     scrollStage.classList.remove("open");
     scrollStage.style.height="auto";
     scrollBusy=false;
     scrollOpened=true;
-  },7900);
+  },7800);
 }
 
 function checkScrollPosition(){
