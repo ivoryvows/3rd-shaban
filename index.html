@@ -49,12 +49,12 @@ body{
   position:relative;
   min-height:100vh;
   width:100%;
-  overflow:hidden;
+  overflow:visible;
 
   background:
     linear-gradient(
-      rgba(255,250,240,.08),
-      rgba(255,250,240,.08)
+      rgba(255,250,240,.06),
+      rgba(255,250,240,.06)
     ),
     url("silk.JPG") center center / cover fixed;
 }
@@ -139,7 +139,7 @@ body{
   height:48px;
   border-radius:50%;
 
-  background:rgba(255,247,232,.9);
+  background:rgba(255,247,232,.92);
   color:var(--red);
   border:1.5px solid var(--gold);
 
@@ -167,7 +167,7 @@ body{
   }
 }
 
-/* RED FALLING DOTS */
+/* FALLING RED DOTS */
 
 #petals{
   position:fixed;
@@ -245,7 +245,7 @@ body{
   object-fit:contain;
 }
 
-/* SCROLL OPENING */
+/* SCROLL SECTION */
 
 .scrollSection{
   position:relative;
@@ -267,16 +267,15 @@ body{
   width:92%;
   max-width:700px;
 
-  height:190px;
+  height:140px;
   margin:0 auto;
 
   overflow:hidden;
 
-  transition:
-    height 4.2s cubic-bezier(.25,.7,.2,1);
+  transition:height 4.2s cubic-bezier(.25,.7,.2,1);
 }
 
-/* IMAGE OF THE OPEN SCROLL */
+/* OPEN SCROLL IMAGE */
 
 .scrollImage{
   position:absolute;
@@ -289,7 +288,7 @@ body{
   display:block;
 
   opacity:0;
-  transform:scaleY(.12);
+  transform:scaleY(.08);
   transform-origin:top center;
 
   transition:
@@ -297,7 +296,7 @@ body{
     transform 4.2s cubic-bezier(.25,.7,.2,1);
 }
 
-/* TOP ROLLER CROPPED FROM SAME IMAGE */
+/* TOP ROLLER */
 
 .rollerTop{
   position:absolute;
@@ -305,19 +304,19 @@ body{
   left:0;
 
   width:100%;
-  height:75px;
+  height:70px;
 
-  z-index:4;
+  z-index:5;
 
   background-image:url("scroll.PNG");
   background-repeat:no-repeat;
   background-size:100% auto;
   background-position:top center;
 
-  filter:drop-shadow(0 4px 5px rgba(70,30,10,.2));
+  filter:drop-shadow(0 3px 4px rgba(70,30,10,.18));
 }
 
-/* BOTTOM ROLLER CROPPED FROM SAME IMAGE */
+/* BOTTOM ROLLER */
 
 .rollerBottom{
   position:absolute;
@@ -325,17 +324,17 @@ body{
   left:0;
 
   width:100%;
-  height:75px;
+  height:70px;
 
-  z-index:4;
+  z-index:5;
 
   background-image:url("scroll.PNG");
   background-repeat:no-repeat;
   background-size:100% auto;
   background-position:bottom center;
 
-  opacity:0;
-  transform:translateY(-65px);
+  opacity:1;
+  transform:translateY(0);
 
   transition:
     opacity 1.3s ease,
@@ -357,7 +356,7 @@ body{
 }
 
 .scrollStage.open .rollerTop{
-  height:75px;
+  height:70px;
 }
 
 .scrollStage.open .rollerBottom{
@@ -365,29 +364,98 @@ body{
   transform:translateY(0);
 }
 
-/* IMAGE SECTIONS */
+/* TALL PICTURES */
 
 .longPicture{
-  width:100%;
-  margin:0;
-  padding:0;
   position:relative;
+  width:100%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:18px 0;
+  margin:0;
 }
 
-.longPicture img{
+/* DELICATE GOLD FRAME */
+
+.pictureFrame{
+  position:relative;
+
+  width:86%;
+  max-width:650px;
+
+  padding:5px;
+
+  border:1px solid var(--gold);
+
+  outline:1px solid rgba(198,166,106,.35);
+  outline-offset:4px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.55),
+      rgba(198,166,106,.2),
+      rgba(255,255,255,.4)
+    );
+
+  box-shadow:
+    0 0 15px rgba(198,166,106,.18),
+    inset 0 0 8px rgba(198,166,106,.15);
+}
+
+.pictureFrame img{
   display:block;
   width:100%;
   height:auto;
   object-fit:contain;
 }
 
-/* VIDEO FRAME */
+/* WAQT IMAGE */
+
+.waqtFrame{
+  width:86%;
+  max-width:650px;
+}
+
+/* ZAINAB SOFT GRADIENT ENDING */
+
+.zainabFrame{
+  border-bottom:0;
+  box-shadow:0 0 15px rgba(198,166,106,.15);
+}
+
+.zainabFrame img{
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      black 0%,
+      black 82%,
+      rgba(0,0,0,.85) 88%,
+      rgba(0,0,0,.5) 94%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black 0%,
+      black 82%,
+      rgba(0,0,0,.85) 88%,
+      rgba(0,0,0,.5) 94%,
+      transparent 100%
+    );
+}
+
+/* VIDEO SECTION */
 
 .videoSection{
   position:relative;
   width:100%;
 
-  padding:12px 14px;
+  padding:14px 0;
   margin:0;
 
   display:flex;
@@ -395,28 +463,32 @@ body{
   align-items:center;
 }
 
+/* GOLD VIDEO FRAME */
+
 .goldFrame{
-  width:100%;
+  width:86%;
+  max-width:650px;
+
   position:relative;
 
   padding:5px;
 
-  border:1.5px solid var(--gold);
+  border:1px solid var(--gold);
 
-  outline:1px solid rgba(198,166,106,.3);
+  outline:1px solid rgba(198,166,106,.35);
   outline-offset:4px;
 
   background:
     linear-gradient(
       135deg,
-      rgba(255,255,255,.6),
-      rgba(198,166,106,.15),
+      rgba(255,255,255,.55),
+      rgba(198,166,106,.2),
       rgba(255,255,255,.4)
     );
 
   box-shadow:
-    0 0 15px rgba(198,166,106,.25),
-    inset 0 0 10px rgba(198,166,106,.2);
+    0 0 15px rgba(198,166,106,.22),
+    inset 0 0 10px rgba(198,166,106,.18);
 }
 
 .goldFrame video{
@@ -431,8 +503,10 @@ body{
 /* ENDING */
 
 .ending{
+  position:relative;
+
   width:100%;
-  padding:35px 12px 65px;
+  padding:30px 12px 65px;
 
   text-align:center;
 
@@ -454,12 +528,16 @@ body{
 
   #mainSite{
     background:
+      linear-gradient(
+        rgba(255,250,240,.05),
+        rgba(255,250,240,.05)
+      ),
       url("silk.JPG") center center / cover fixed;
   }
 
   .scrollStage{
     width:94%;
-    height:150px;
+    height:125px;
   }
 
   .rollerTop,
@@ -467,12 +545,26 @@ body{
     height:55px;
   }
 
+  .longPicture{
+    padding:14px 0;
+  }
+
+  .pictureFrame{
+    width:86%;
+    padding:4px;
+  }
+
   .videoSection{
-    padding:10px 12px;
+    padding:12px 0;
+  }
+
+  .goldFrame{
+    width:86%;
+    padding:4px;
   }
 
   .ending{
-    padding:28px 10px 55px;
+    padding:25px 10px 55px;
   }
 }
 
@@ -537,11 +629,15 @@ body{
 
     </section>
 
-    <!-- WAQT IMAGE -->
+    <!-- WAQT TALL IMAGE -->
 
     <section class="longPicture">
 
-      <img src="waqt.JPEG" alt="Invitation Details">
+      <div class="pictureFrame waqtFrame">
+
+        <img src="waqt.JPEG" alt="Invitation Details">
+
+      </div>
 
     </section>
 
@@ -583,11 +679,15 @@ body{
 
     </section>
 
-    <!-- ZAINAB IMAGE -->
+    <!-- ZAINAB TALL IMAGE -->
 
     <section class="longPicture">
 
-      <img src="zainab.JPEG" alt="Zainab">
+      <div class="pictureFrame zainabFrame">
+
+        <img src="zainab.JPEG" alt="Zainab Invitation">
+
+      </div>
 
     </section>
 
@@ -625,12 +725,16 @@ function openInvitation(){
   /* MUSIC STARTS ON TAP */
 
   music.play().then(()=>{
+
     musicPlaying = true;
+
     musicBtn.classList.add("playing");
+
     musicIcon.innerHTML = "♫";
+
   }).catch(()=>{});
 
-  /* REVEAL SITE BEHIND COVER */
+  /* REVEAL WEBSITE */
 
   site.classList.add("visible");
 
@@ -638,24 +742,32 @@ function openInvitation(){
 
   cover.classList.add("zoom");
 
-  /* COVER DISAPPEARS */
+  /* COVER FADE */
 
   setTimeout(()=>{
+
     cover.classList.add("hide");
+
   },1800);
 
+  /* REMOVE COVER */
+
   setTimeout(()=>{
+
     cover.style.display="none";
+
   },3900);
 
-  /* ENABLE RED DOTS */
+  /* FALLING RED DOTS */
 
   createDots();
 
   /* PLAY VIDEOS */
 
   document.querySelectorAll("video").forEach(video=>{
+
     video.play().catch(()=>{});
+
   });
 
 }
@@ -690,7 +802,7 @@ function toggleMusic(){
 
 }
 
-/* RED DOT PARTICLES */
+/* RED FALLING DOTS */
 
 function createDots(){
 
@@ -743,7 +855,7 @@ const scrollObserver=new IntersectionObserver((entries)=>{
 
 scrollObserver.observe(scrollSection);
 
-/* CONTINUOUS VIDEO PLAYBACK */
+/* VIDEO LOOP */
 
 document.querySelectorAll("video").forEach(video=>{
 
@@ -757,7 +869,7 @@ document.querySelectorAll("video").forEach(video=>{
 
 });
 
-/* AUTOPLAY WHEN VIDEO ENTERS VIEW */
+/* PLAY VIDEOS WHEN VISIBLE */
 
 const videoObserver=new IntersectionObserver((entries)=>{
 
@@ -791,4 +903,3 @@ document.querySelectorAll("video").forEach(video=>{
 
 </body>
 </html>
-
