@@ -11,6 +11,7 @@
 <link rel="preload" as="image" href="cover.JPEG">
 <link rel="preload" as="image" href="silk.JPG">
 <link rel="preload" as="image" href="domb.PNG">
+<link rel="preload" as="image" href="scroll.PNG">
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
@@ -53,8 +54,8 @@ body{
 
   background:
     linear-gradient(
-      rgba(255,250,240,.06),
-      rgba(255,250,240,.06)
+      rgba(255,250,240,.04),
+      rgba(255,250,240,.04)
     ),
     url("silk.JPG") center center / cover fixed;
 }
@@ -85,6 +86,7 @@ body{
   width:100%;
   height:100%;
   inset:0;
+
   object-fit:cover;
   object-position:center;
 
@@ -167,7 +169,7 @@ body{
   }
 }
 
-/* FALLING RED DOTS */
+/* GOLD FALLING DOTS */
 
 #petals{
   position:fixed;
@@ -185,10 +187,13 @@ body{
   height:5px;
   border-radius:50%;
 
-  background:#941b2b;
-  box-shadow:0 0 4px rgba(148,27,43,.35);
+  background:#d6b16c;
 
-  opacity:.65;
+  box-shadow:
+    0 0 5px rgba(214,177,108,.65),
+    0 0 10px rgba(214,177,108,.2);
+
+  opacity:.7;
 
   animation:fall linear infinite;
 }
@@ -196,7 +201,7 @@ body{
 .dot:nth-child(3n){
   width:3px;
   height:3px;
-  opacity:.4;
+  opacity:.45;
 }
 
 .dot:nth-child(5n){
@@ -250,32 +255,30 @@ body{
 .scrollSection{
   position:relative;
   width:100%;
-  margin:0;
-  padding:0;
-
   display:flex;
   justify-content:center;
   align-items:flex-start;
-
-  overflow:visible;
+  margin:0;
+  padding:0;
 }
 
-/* CLOSED SCROLL */
+/* SCROLL STAGE */
 
 .scrollStage{
   position:relative;
   width:92%;
   max-width:700px;
 
-  height:140px;
+  height:130px;
   margin:0 auto;
 
   overflow:hidden;
 
-  transition:height 4.2s cubic-bezier(.25,.7,.2,1);
+  transition:
+    height 4.5s cubic-bezier(.22,.65,.25,1);
 }
 
-/* OPEN SCROLL IMAGE */
+/* FULL OPEN SCROLL IMAGE */
 
 .scrollImage{
   position:absolute;
@@ -288,15 +291,15 @@ body{
   display:block;
 
   opacity:0;
-  transform:scaleY(.08);
+  transform:scaleY(.01);
   transform-origin:top center;
 
   transition:
-    opacity 1.2s ease,
-    transform 4.2s cubic-bezier(.25,.7,.2,1);
+    opacity 1s ease,
+    transform 4.5s cubic-bezier(.22,.65,.25,1);
 }
 
-/* TOP ROLLER */
+/* TOP ROLLER CROP */
 
 .rollerTop{
   position:absolute;
@@ -304,7 +307,7 @@ body{
   left:0;
 
   width:100%;
-  height:70px;
+  height:75px;
 
   z-index:5;
 
@@ -313,40 +316,39 @@ body{
   background-size:100% auto;
   background-position:top center;
 
-  filter:drop-shadow(0 3px 4px rgba(70,30,10,.18));
+  filter:drop-shadow(0 3px 4px rgba(60,20,10,.3));
 }
 
-/* BOTTOM ROLLER */
+/* BOTTOM ROLLER CROP */
 
 .rollerBottom{
   position:absolute;
-  bottom:0;
+
   left:0;
+  top:55px;
 
   width:100%;
-  height:70px;
+  height:75px;
 
-  z-index:5;
+  z-index:6;
 
   background-image:url("scroll.PNG");
   background-repeat:no-repeat;
   background-size:100% auto;
   background-position:bottom center;
 
-  opacity:1;
-  transform:translateY(0);
+  filter:drop-shadow(0 3px 4px rgba(60,20,10,.3));
 
   transition:
-    opacity 1.3s ease,
-    transform 4.2s ease;
+    top 4.5s cubic-bezier(.22,.65,.25,1);
 }
 
 /* OPEN STATE */
 
 .scrollStage.open{
   height:auto;
+  max-height:none;
   overflow:visible;
-  padding-bottom:0;
 }
 
 .scrollStage.open .scrollImage{
@@ -355,13 +357,9 @@ body{
   transform:scaleY(1);
 }
 
-.scrollStage.open .rollerTop{
-  height:70px;
-}
-
 .scrollStage.open .rollerBottom{
-  opacity:1;
-  transform:translateY(0);
+  top:auto;
+  bottom:0;
 }
 
 /* TALL PICTURES */
@@ -500,6 +498,20 @@ body{
   background:transparent;
 }
 
+/* LOCATION IMAGE LINK */
+
+.locationLink{
+  display:block;
+  width:100%;
+  text-decoration:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.locationLink:active{
+  transform:scale(.99);
+}
+
 /* ENDING */
 
 .ending{
@@ -529,20 +541,24 @@ body{
   #mainSite{
     background:
       linear-gradient(
-        rgba(255,250,240,.05),
-        rgba(255,250,240,.05)
+        rgba(255,250,240,.04),
+        rgba(255,250,240,.04)
       ),
       url("silk.JPG") center center / cover fixed;
   }
 
   .scrollStage{
     width:94%;
-    height:125px;
+    height:100px;
   }
 
   .rollerTop,
   .rollerBottom{
     height:55px;
+  }
+
+  .rollerBottom{
+    top:45px;
   }
 
   .longPicture{
@@ -593,7 +609,7 @@ body{
   <span id="musicIcon">♫</span>
 </button>
 
-<!-- FALLING RED DOTS -->
+<!-- GOLD FALLING DOTS -->
 
 <div id="petals"></div>
 
@@ -618,7 +634,8 @@ body{
         <img
           src="scroll.PNG"
           class="scrollImage"
-          alt="Invitation Scroll"
+          id="scrollImage"
+          alt="Labbaik Ya Hussain Scroll"
         >
 
         <div class="rollerTop"></div>
@@ -679,15 +696,25 @@ body{
 
     </section>
 
-    <!-- ZAINAB TALL IMAGE -->
+    <!-- ZAINAB TALL IMAGE WITH LOCATION -->
 
     <section class="longPicture">
 
-      <div class="pictureFrame zainabFrame">
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Plot+A%2C+1%2F22%2C+Block+1%2C+Nazimabad%2C+Karachi%2C+74600%2C+Pakistan"
+        target="_blank"
+        rel="noopener"
+        class="locationLink"
+        aria-label="Open Mehfil Location in Google Maps"
+      >
 
-        <img src="zainab.JPEG" alt="Zainab Invitation">
+        <div class="pictureFrame zainabFrame">
 
-      </div>
+          <img src="zainab.JPEG" alt="Tap to view Mehfil location">
+
+        </div>
+
+      </a>
 
     </section>
 
@@ -758,7 +785,7 @@ function openInvitation(){
 
   },3900);
 
-  /* FALLING RED DOTS */
+  /* GOLD FALLING DOTS */
 
   createDots();
 
@@ -802,7 +829,7 @@ function toggleMusic(){
 
 }
 
-/* RED FALLING DOTS */
+/* GOLD FALLING DOTS */
 
 function createDots(){
 
@@ -828,10 +855,83 @@ function createDots(){
 
 }
 
-/* SCROLL OPEN AND CLOSE */
+/* SCROLL OPEN AND PAGE LOCK */
 
 const scrollSection=document.getElementById("scrollSection");
 const scrollStage=document.getElementById("scrollStage");
+const scrollImage=document.getElementById("scrollImage");
+
+let scrollOpening=false;
+let scrollTimer=null;
+let scrollOpened=false;
+
+/* WAIT FOR IMAGE DIMENSIONS */
+
+scrollImage.addEventListener("load",()=>{
+
+  scrollImage.style.height="auto";
+
+});
+
+/* OPEN SCROLL */
+
+function openScroll(){
+
+  if(scrollOpened) return;
+
+  scrollOpened=true;
+  scrollOpening=true;
+
+  /* TEMPORARY PAGE LOCK */
+
+  document.body.style.overflow="hidden";
+
+  /* MEASURE FULL IMAGE HEIGHT */
+
+  const imageHeight=scrollImage.offsetHeight;
+
+  /* OPEN SCROLL */
+
+  scrollStage.classList.add("open");
+
+  scrollStage.style.height=imageHeight+"px";
+
+  /* UNLOCK AFTER ANIMATION */
+
+  scrollTimer=setTimeout(()=>{
+
+    document.body.style.overflow="";
+
+    scrollOpening=false;
+
+    scrollStage.style.height="auto";
+
+  },4500);
+
+}
+
+/* CLOSE SCROLL */
+
+function closeScroll(){
+
+  if(!scrollOpened) return;
+
+  if(scrollTimer){
+    clearTimeout(scrollTimer);
+  }
+
+  document.body.style.overflow="";
+
+  scrollOpening=false;
+  scrollOpened=false;
+
+  scrollStage.classList.remove("open");
+
+  scrollStage.style.height="130px";
+
+}
+
+/* AUTO OPEN ON ARRIVAL */
 
 const scrollObserver=new IntersectionObserver((entries)=>{
 
@@ -839,21 +939,34 @@ const scrollObserver=new IntersectionObserver((entries)=>{
 
     if(entry.isIntersecting){
 
-      scrollStage.classList.add("open");
-
-    }else{
-
-      scrollStage.classList.remove("open");
+      openScroll();
 
     }
 
   });
 
 },{
-  threshold:0.25
+  threshold:0.15
 });
 
 scrollObserver.observe(scrollSection);
+
+/* CLOSE WHEN USER RETURNS ABOVE SCROLL */
+
+window.addEventListener("scroll",()=>{
+
+  if(!scrollOpened) return;
+
+  const sectionTop=
+    scrollSection.getBoundingClientRect().top;
+
+  if(sectionTop>window.innerHeight*0.75){
+
+    closeScroll();
+
+  }
+
+});
 
 /* VIDEO LOOP */
 
