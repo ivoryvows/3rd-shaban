@@ -43,13 +43,13 @@ body{
   font-family:'Cormorant Garamond',serif;
 }
 
-/* MAIN SILK BACKGROUND */
+/* SILK BACKGROUND */
 
 #mainSite{
   display:none;
   position:relative;
-  min-height:100vh;
   width:100%;
+  min-height:100vh;
   overflow:visible;
 
   background:
@@ -250,22 +250,35 @@ body{
   object-fit:contain;
 }
 
-/* SCROLL SECTION */
+/* SEPARATE SCROLL PAGE */
 
 .scrollSection{
   position:relative;
   width:100%;
+
+  min-height:100vh;
+  min-height:100svh;
+
   display:flex;
   justify-content:center;
-  align-items:flex-start;
+  align-items:center;
+
   margin:0;
   padding:0;
+
+  background:
+    linear-gradient(
+      rgba(255,250,240,.02),
+      rgba(255,250,240,.02)
+    ),
+    url("silk.JPG") center center / cover;
 }
 
-/* SCROLL STAGE */
+/* CLOSED SCROLL */
 
 .scrollStage{
   position:relative;
+
   width:92%;
   max-width:700px;
 
@@ -278,7 +291,7 @@ body{
     height 4.5s cubic-bezier(.22,.65,.25,1);
 }
 
-/* FULL OPEN SCROLL IMAGE */
+/* FULL SCROLL IMAGE */
 
 .scrollImage{
   position:absolute;
@@ -299,7 +312,7 @@ body{
     transform 4.5s cubic-bezier(.22,.65,.25,1);
 }
 
-/* TOP ROLLER CROP */
+/* TOP ROLLER */
 
 .rollerTop{
   position:absolute;
@@ -319,7 +332,7 @@ body{
   filter:drop-shadow(0 3px 4px rgba(60,20,10,.3));
 }
 
-/* BOTTOM ROLLER CROP */
+/* BOTTOM ROLLER */
 
 .rollerBottom{
   position:absolute;
@@ -343,11 +356,9 @@ body{
     top 4.5s cubic-bezier(.22,.65,.25,1);
 }
 
-/* OPEN STATE */
+/* SCROLL OPEN */
 
 .scrollStage.open{
-  height:auto;
-  max-height:none;
   overflow:visible;
 }
 
@@ -362,21 +373,7 @@ body{
   bottom:0;
 }
 
-/* TALL PICTURES */
-
-.longPicture{
-  position:relative;
-  width:100%;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  padding:18px 0;
-  margin:0;
-}
-
-/* DELICATE GOLD FRAME */
+/* GOLD IMAGE FRAME */
 
 .pictureFrame{
   position:relative;
@@ -411,14 +408,26 @@ body{
   object-fit:contain;
 }
 
-/* WAQT IMAGE */
+/* TALL PICTURES */
+
+.longPicture{
+  position:relative;
+  width:100%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:18px 0;
+  margin:0;
+}
 
 .waqtFrame{
   width:86%;
   max-width:650px;
 }
 
-/* ZAINAB SOFT GRADIENT ENDING */
+/* ZAINAB SOFT FADE */
 
 .zainabFrame{
   border-bottom:0;
@@ -468,11 +477,9 @@ body{
   max-width:650px;
 
   position:relative;
-
   padding:5px;
 
   border:1px solid var(--gold);
-
   outline:1px solid rgba(198,166,106,.35);
   outline-offset:4px;
 
@@ -493,12 +500,11 @@ body{
   display:block;
   width:100%;
   height:auto;
-
   object-fit:contain;
   background:transparent;
 }
 
-/* LOCATION IMAGE LINK */
+/* LOCATION LINK */
 
 .locationLink{
   display:block;
@@ -516,8 +522,8 @@ body{
 
 .ending{
   position:relative;
-
   width:100%;
+
   padding:30px 12px 65px;
 
   text-align:center;
@@ -526,7 +532,6 @@ body{
   color:var(--red);
 
   font-size:clamp(32px,8vw,48px);
-
   line-height:1.5;
 
   text-shadow:
@@ -609,7 +614,7 @@ body{
   <span id="musicIcon">♫</span>
 </button>
 
-<!-- GOLD FALLING DOTS -->
+<!-- GOLD DOTS -->
 
 <div id="petals"></div>
 
@@ -625,7 +630,7 @@ body{
       <img src="domb.PNG" alt="Dome">
     </section>
 
-    <!-- CLOSED AND OPENING SCROLL -->
+    <!-- SEPARATE SCROLL PAGE -->
 
     <section class="scrollSection" id="scrollSection">
 
@@ -646,7 +651,7 @@ body{
 
     </section>
 
-    <!-- WAQT TALL IMAGE -->
+    <!-- WAQT IMAGE -->
 
     <section class="longPicture">
 
@@ -655,6 +660,28 @@ body{
         <img src="waqt.JPEG" alt="Invitation Details">
 
       </div>
+
+    </section>
+
+    <!-- ZAINAB IN MIDDLE -->
+
+    <section class="longPicture">
+
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Plot+A%2C+1%2F22%2C+Block+1%2C+Nazimabad%2C+Karachi%2C+74600%2C+Pakistan"
+        target="_blank"
+        rel="noopener"
+        class="locationLink"
+        aria-label="Open Mehfil Location in Google Maps"
+      >
+
+        <div class="pictureFrame zainabFrame">
+
+          <img src="zainab.JPEG" alt="Tap to view Mehfil location">
+
+        </div>
+
+      </a>
 
     </section>
 
@@ -696,28 +723,6 @@ body{
 
     </section>
 
-    <!-- ZAINAB TALL IMAGE WITH LOCATION -->
-
-    <section class="longPicture">
-
-      <a
-        href="https://www.google.com/maps/search/?api=1&query=Plot+A%2C+1%2F22%2C+Block+1%2C+Nazimabad%2C+Karachi%2C+74600%2C+Pakistan"
-        target="_blank"
-        rel="noopener"
-        class="locationLink"
-        aria-label="Open Mehfil Location in Google Maps"
-      >
-
-        <div class="pictureFrame zainabFrame">
-
-          <img src="zainab.JPEG" alt="Tap to view Mehfil location">
-
-        </div>
-
-      </a>
-
-    </section>
-
     <!-- ENDING -->
 
     <section class="ending">
@@ -739,29 +744,72 @@ const musicBtn = document.getElementById("musicBtn");
 const musicIcon = document.getElementById("musicIcon");
 
 let musicPlaying = false;
+let musicStarted = false;
+
+/* START MUSIC AT 40 SECONDS */
+
+function startMusic(){
+
+  if(musicStarted) return;
+
+  musicStarted=true;
+
+  music.addEventListener("loadedmetadata",function(){
+
+    music.currentTime=40;
+
+    music.play().then(()=>{
+
+      musicPlaying=true;
+
+      musicBtn.classList.add("playing");
+
+      musicIcon.innerHTML="♫";
+
+    }).catch(()=>{
+
+      musicStarted=false;
+
+    });
+
+  },{once:true});
+
+  if(music.readyState>=1){
+
+    music.currentTime=40;
+
+    music.play().then(()=>{
+
+      musicPlaying=true;
+
+      musicBtn.classList.add("playing");
+
+      musicIcon.innerHTML="♫";
+
+    }).catch(()=>{
+
+      musicStarted=false;
+
+    });
+
+  }
+
+}
 
 /* OPEN INVITATION */
 
 function openInvitation(){
 
-  const cover = document.getElementById("cover");
-  const site = document.getElementById("mainSite");
+  const cover=document.getElementById("cover");
+  const site=document.getElementById("mainSite");
 
   if(cover.classList.contains("zoom")) return;
 
-  /* MUSIC STARTS ON TAP */
+  /* MUSIC FROM 40 SEC */
 
-  music.play().then(()=>{
+  startMusic();
 
-    musicPlaying = true;
-
-    musicBtn.classList.add("playing");
-
-    musicIcon.innerHTML = "♫";
-
-  }).catch(()=>{});
-
-  /* REVEAL WEBSITE */
+  /* REVEAL SITE */
 
   site.classList.add("visible");
 
@@ -785,11 +833,11 @@ function openInvitation(){
 
   },3900);
 
-  /* GOLD FALLING DOTS */
+  /* GOLD DOTS */
 
   createDots();
 
-  /* PLAY VIDEOS */
+  /* VIDEOS */
 
   document.querySelectorAll("video").forEach(video=>{
 
@@ -815,6 +863,14 @@ function toggleMusic(){
 
   }else{
 
+    if(!musicStarted){
+
+      startMusic();
+
+      return;
+
+    }
+
     music.play().then(()=>{
 
       musicPlaying=true;
@@ -829,7 +885,7 @@ function toggleMusic(){
 
 }
 
-/* GOLD FALLING DOTS */
+/* GOLD DOTS */
 
 function createDots(){
 
@@ -855,54 +911,48 @@ function createDots(){
 
 }
 
-/* SCROLL OPEN AND PAGE LOCK */
+/* SCROLL OPENING */
 
 const scrollSection=document.getElementById("scrollSection");
 const scrollStage=document.getElementById("scrollStage");
 const scrollImage=document.getElementById("scrollImage");
 
-let scrollOpening=false;
-let scrollTimer=null;
 let scrollOpened=false;
-
-/* WAIT FOR IMAGE DIMENSIONS */
-
-scrollImage.addEventListener("load",()=>{
-
-  scrollImage.style.height="auto";
-
-});
+let scrollBusy=false;
+let scrollTimer=null;
 
 /* OPEN SCROLL */
 
 function openScroll(){
 
-  if(scrollOpened) return;
+  if(scrollOpened || scrollBusy) return;
 
-  scrollOpened=true;
-  scrollOpening=true;
+  scrollBusy=true;
 
-  /* TEMPORARY PAGE LOCK */
+  /* LOCK PAGE */
 
   document.body.style.overflow="hidden";
 
-  /* MEASURE FULL IMAGE HEIGHT */
+  /* IMAGE FULL HEIGHT */
 
-  const imageHeight=scrollImage.offsetHeight;
+  const fullHeight=
+    scrollImage.naturalHeight *
+    (scrollStage.clientWidth / scrollImage.naturalWidth);
 
-  /* OPEN SCROLL */
+  /* OPEN */
 
   scrollStage.classList.add("open");
 
-  scrollStage.style.height=imageHeight+"px";
+  scrollStage.style.height=fullHeight+"px";
 
-  /* UNLOCK AFTER ANIMATION */
+  /* WAIT FOR OPEN ANIMATION */
 
   scrollTimer=setTimeout(()=>{
 
     document.body.style.overflow="";
 
-    scrollOpening=false;
+    scrollBusy=false;
+    scrollOpened=true;
 
     scrollStage.style.height="auto";
 
@@ -910,28 +960,15 @@ function openScroll(){
 
 }
 
-/* CLOSE SCROLL */
+/* SCROLL IMAGE LOAD */
 
-function closeScroll(){
+scrollImage.addEventListener("load",()=>{
 
-  if(!scrollOpened) return;
+  scrollImage.style.height="auto";
 
-  if(scrollTimer){
-    clearTimeout(scrollTimer);
-  }
+});
 
-  document.body.style.overflow="";
-
-  scrollOpening=false;
-  scrollOpened=false;
-
-  scrollStage.classList.remove("open");
-
-  scrollStage.style.height="130px";
-
-}
-
-/* AUTO OPEN ON ARRIVAL */
+/* AUTO OPEN WHEN ARRIVING */
 
 const scrollObserver=new IntersectionObserver((entries)=>{
 
@@ -946,27 +983,10 @@ const scrollObserver=new IntersectionObserver((entries)=>{
   });
 
 },{
-  threshold:0.15
+  threshold:0.25
 });
 
 scrollObserver.observe(scrollSection);
-
-/* CLOSE WHEN USER RETURNS ABOVE SCROLL */
-
-window.addEventListener("scroll",()=>{
-
-  if(!scrollOpened) return;
-
-  const sectionTop=
-    scrollSection.getBoundingClientRect().top;
-
-  if(sectionTop>window.innerHeight*0.75){
-
-    closeScroll();
-
-  }
-
-});
 
 /* VIDEO LOOP */
 
@@ -982,7 +1002,7 @@ document.querySelectorAll("video").forEach(video=>{
 
 });
 
-/* PLAY VIDEOS WHEN VISIBLE */
+/* PLAY WHEN VISIBLE */
 
 const videoObserver=new IntersectionObserver((entries)=>{
 
