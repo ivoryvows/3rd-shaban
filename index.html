@@ -249,21 +249,16 @@ body{
   object-fit:contain;
 }
 
-/* NEW SCROLL SECTION */
+/* SCROLL SECTION */
 
 .scrollSection{
   position:relative;
   width:100%;
-  min-height:100vh;
-  min-height:100svh;
-
+  margin:0;
+  padding:25px 0 35px;
   display:flex;
   justify-content:center;
-  align-items:center;
-
-  margin:0;
-  padding:30px 0;
-
+  align-items:flex-start;
   overflow:visible;
   background:transparent;
 }
@@ -272,56 +267,112 @@ body{
 
 .scrollReveal{
   position:relative;
-
   width:92%;
   max-width:700px;
-
-  height:125px;
-
   margin:0 auto;
+  overflow:visible;
 
-  overflow:hidden;
+  --fullHeight:0px;
+  --rodHeight:0px;
+  --closedHeight:0px;
+  --closedGap:5px;
+
+  height:var(--closedHeight);
 
   transition:
-    height 9s cubic-bezier(.22,.61,.36,1);
+    height 8s cubic-bezier(.22,.61,.36,1);
 }
 
-/* ONE ORIGINAL IMAGE ONLY */
+/* SHARED LAYER */
 
-.scrollReveal img{
-  display:block;
-
+.scrollLayer{
   position:absolute;
-  top:0;
   left:0;
+  width:100%;
+  overflow:hidden;
+  pointer-events:none;
+}
 
+/* IMAGE INSIDE EACH CROP */
+
+.scrollLayer img{
+  position:absolute;
+  left:0;
   width:100%;
   height:auto;
-
   max-width:none;
+  display:block;
+}
 
-  object-fit:contain;
+/* TOP ROD */
 
-  clip-path:inset(43% 0 43% 0);
-
-  transform:translateZ(0);
-
-  backface-visibility:hidden;
+.scrollTop{
+  top:calc(var(--rodHeight) * .5);
+  height:var(--rodHeight);
+  z-index:3;
 
   transition:
-    clip-path 9s cubic-bezier(.22,.61,.36,1);
+    top 8s cubic-bezier(.22,.61,.36,1);
 }
 
-/* OPEN STATE */
+.scrollTop img{
+  top:calc(var(--fullHeight) * -0.042);
+}
+
+/* MIDDLE PAPER */
+
+.scrollMiddle{
+  top:calc(var(--rodHeight) * 1.5 + var(--closedGap));
+  height:0;
+  z-index:1;
+
+  transition:
+    top 8s cubic-bezier(.22,.61,.36,1),
+    height 8s cubic-bezier(.22,.61,.36,1);
+}
+
+.scrollMiddle img{
+  top:calc(var(--fullHeight) * -0.118);
+}
+
+/* BOTTOM ROD */
+
+.scrollBottom{
+  top:calc(var(--rodHeight) * 1.5 + var(--closedGap));
+  height:var(--rodHeight);
+  z-index:3;
+
+  transition:
+    top 8s cubic-bezier(.22,.61,.36,1);
+}
+
+.scrollBottom img{
+  top:calc(var(--fullHeight) * -0.882);
+}
+
+/* OPEN SCROLL */
 
 .scrollReveal.open{
-  height:var(--scrollHeight);
+  height:var(--fullHeight);
 }
 
-/* TOP AND BOTTOM PAPER / ROLLER AREA REVEAL */
+/* TOP ROD MOVES UP */
 
-.scrollReveal.open img{
-  clip-path:inset(0 0 0 0);
+.scrollReveal.open .scrollTop{
+  top:0;
+}
+
+/* PAPER EXPANDS BETWEEN RODS */
+
+.scrollReveal.open .scrollMiddle{
+  top:calc(var(--fullHeight) * .118);
+  height:calc(var(--fullHeight) * .764);
+}
+
+/* BOTTOM ROD MOVES DOWN */
+
+.scrollReveal.open .scrollBottom{
+  top:calc(var(--fullHeight) * .882);
 }
 
 /* GOLD FRAME */
@@ -478,7 +529,6 @@ body{
 
   .scrollReveal{
     width:94%;
-    height:105px;
   }
 
   .longPicture{
@@ -541,17 +591,29 @@ body{
       <img src="domb.PNG" alt="Dome">
     </section>
 
-    <!-- SCROLL -->
+    <!-- ANIMATED INVITATION SCROLL -->
 
     <section class="scrollSection" id="scrollSection">
 
       <div class="scrollReveal" id="scrollReveal">
 
-        <img
-          src="scroll.PNG"
-          id="scrollImg"
-          alt="Labbaik Ya Hussain Invitation Scroll"
-        >
+        <!-- TOP ROD -->
+
+        <div class="scrollLayer scrollTop">
+          <img src="scroll.PNG" alt="">
+        </div>
+
+        <!-- MIDDLE PAPER -->
+
+        <div class="scrollLayer scrollMiddle">
+          <img src="scroll.PNG" alt="">
+        </div>
+
+        <!-- BOTTOM ROD -->
+
+        <div class="scrollLayer scrollBottom">
+          <img src="scroll.PNG" alt="">
+        </div>
 
       </div>
 
@@ -672,6 +734,8 @@ function openInvitation(){
   setTimeout(()=>cover.style.display="none",3900);
 
   createDots();
+
+  prepareScroll();
 }
 
 /* MUSIC BUTTON */
@@ -716,49 +780,69 @@ function createDots(){
   }
 }
 
-/* NEW SCROLL REVEAL */
+/* SCROLL ROD OPENING */
 
 const scrollSection=document.getElementById("scrollSection");
 const scrollReveal=document.getElementById("scrollReveal");
-const scrollImg=document.getElementById("scrollImg");
+const scrollImages=scrollReveal.querySelectorAll("img");
 
 let scrollOpened=false;
+let scrollReady=false;
+
+function prepareScroll(){
+
+  if(scrollReady)return;
+
+  const img=scrollImages[0];
+
+  if(!img.complete || !img.naturalWidth){
+    img.addEventListener("load",prepareScroll,{once:true});
+    return;
+  }
+
+  const width=scrollReveal.clientWidth;
+
+  const fullHeight=
+    img.naturalHeight*(width/img.naturalWidth);
+
+  const rodHeight=fullHeight*.076;
+
+  const closedHeight=
+    rodHeight*2+5;
+
+  scrollReveal.style.setProperty(
+    "--fullHeight",
+    fullHeight+"px"
+  );
+
+  scrollReveal.style.setProperty(
+    "--rodHeight",
+    rodHeight+"px"
+  );
+
+  scrollReveal.style.setProperty(
+    "--closedHeight",
+    closedHeight+"px"
+  );
+
+  scrollReady=true;
+}
+
+/* OPEN SCROLL WHEN USER REACHES IT */
 
 function openScroll(){
 
   if(scrollOpened)return;
 
-  if(!scrollImg.complete || !scrollImg.naturalWidth){
-    scrollImg.addEventListener("load",openScroll,{once:true});
-    return;
-  }
+  prepareScroll();
+
+  if(!scrollReady)return;
 
   const rect=scrollSection.getBoundingClientRect();
 
-  if(rect.top>10 || rect.bottom<window.innerHeight*.85){
-    return;
-  }
+  if(rect.top>window.innerHeight*.65)return;
 
   scrollOpened=true;
-
-  /* CALCULATE FULL ORIGINAL IMAGE HEIGHT */
-
-  const fullHeight=
-    scrollImg.naturalHeight*
-    (scrollReveal.clientWidth/scrollImg.naturalWidth);
-
-  scrollReveal.style.setProperty(
-    "--scrollHeight",
-    fullHeight+"px"
-  );
-
-  /* FORCE CLOSED STATE BEFORE OPENING */
-
-  scrollReveal.classList.remove("open");
-
-  void scrollReveal.offsetHeight;
-
-  /* OPEN PAPER / TOP / BOTTOM REVEAL */
 
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=>{
@@ -767,27 +851,18 @@ function openScroll(){
   });
 }
 
-/* CHECK WHEN SCROLL PAGE IS REACHED */
-
-function checkScrollPosition(){
-
-  if(scrollOpened)return;
-
-  const rect=scrollSection.getBoundingClientRect();
-
-  if(
-    rect.top<=10 &&
-    rect.bottom>=window.innerHeight*.85
-  ){
-    openScroll();
-  }
-}
-
-window.addEventListener("scroll",checkScrollPosition,{
+window.addEventListener("scroll",openScroll,{
   passive:true
 });
 
-window.addEventListener("resize",checkScrollPosition);
+window.addEventListener("resize",()=>{
+
+  if(!scrollOpened){
+    scrollReady=false;
+    prepareScroll();
+  }
+
+});
 
 /* VIDEO PLAYBACK WHEN VISIBLE */
 
