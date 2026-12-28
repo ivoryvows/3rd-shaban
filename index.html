@@ -1,1 +1,794 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#59001b">
+
+<title>Labbaik Ya Hussain | Mehfil Invitation</title>
+
+<link rel="preload" as="image" href="cover.JPEG">
+<link rel="preload" as="image" href="silk.JPG">
+<link rel="preload" as="image" href="domb.PNG">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --red:#941b2b;
+  --deep-red:#59001b;
+  --gold:#c6a66a;
+  --ivory:#fffaf0;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+  background:var(--deep-red);
+}
+
+body{
+  width:100%;
+  overflow-x:hidden;
+  color:var(--red);
+  background:var(--deep-red);
+  font-family:'Cormorant Garamond',serif;
+}
+
+/* MAIN SILK BACKGROUND */
+
+#mainSite{
+  display:none;
+  position:relative;
+  min-height:100vh;
+  width:100%;
+  overflow:hidden;
+
+  background:
+    linear-gradient(
+      rgba(255,250,240,.08),
+      rgba(255,250,240,.08)
+    ),
+    url("silk.JPG") center center / cover fixed;
+}
+
+#mainSite.visible{
+  display:block;
+  animation:siteReveal 2s ease forwards;
+}
+
+@keyframes siteReveal{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* COVER */
+
+#cover{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  overflow:hidden;
+  background:#f8f0df;
+  cursor:pointer;
+}
+
+#cover img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  object-fit:cover;
+  object-position:center;
+
+  transition:
+    transform 3.3s cubic-bezier(.3,.6,.2,1),
+    opacity 2.1s ease;
+}
+
+#cover.zoom img{
+  transform:scale(1.16);
+  opacity:0;
+}
+
+#cover.hide{
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 2s ease;
+}
+
+.tapText{
+  position:absolute;
+  bottom:7%;
+  left:0;
+  width:100%;
+  text-align:center;
+
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(30px,8vw,46px);
+  color:var(--red);
+
+  text-shadow:
+    0 1px 2px rgba(255,255,255,.9),
+    0 0 12px rgba(255,255,255,.5);
+
+  animation:tapPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes tapPulse{
+  0%,100%{opacity:.75}
+  50%{opacity:1}
+}
+
+/* MUSIC BUTTON */
+
+#musicBtn{
+  position:fixed;
+  top:20px;
+  right:18px;
+  z-index:500;
+
+  width:48px;
+  height:48px;
+  border-radius:50%;
+
+  background:rgba(255,247,232,.9);
+  color:var(--red);
+  border:1.5px solid var(--gold);
+
+  box-shadow:0 0 16px rgba(198,166,106,.5);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:24px;
+  cursor:pointer;
+  backdrop-filter:blur(5px);
+}
+
+#musicBtn.playing{
+  animation:musicGlow 2s ease-in-out infinite;
+}
+
+@keyframes musicGlow{
+  0%,100%{
+    box-shadow:0 0 10px rgba(198,166,106,.4)
+  }
+  50%{
+    box-shadow:0 0 23px rgba(148,27,43,.5)
+  }
+}
+
+/* RED FALLING DOTS */
+
+#petals{
+  position:fixed;
+  inset:0;
+  z-index:400;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.dot{
+  position:absolute;
+  top:-30px;
+
+  width:5px;
+  height:5px;
+  border-radius:50%;
+
+  background:#941b2b;
+  box-shadow:0 0 4px rgba(148,27,43,.35);
+
+  opacity:.65;
+
+  animation:fall linear infinite;
+}
+
+.dot:nth-child(3n){
+  width:3px;
+  height:3px;
+  opacity:.4;
+}
+
+.dot:nth-child(5n){
+  width:7px;
+  height:7px;
+  opacity:.3;
+}
+
+@keyframes fall{
+  0%{
+    transform:translate3d(0,-5vh,0);
+  }
+
+  50%{
+    transform:translate3d(18px,50vh,0);
+  }
+
+  100%{
+    transform:translate3d(-12px,110vh,0);
+  }
+}
+
+/* CONTENT */
+
+.content{
+  position:relative;
+  width:100%;
+  padding:0;
+  margin:0;
+}
+
+/* DOME */
+
+.domeSection{
+  position:relative;
+  width:100%;
+  text-align:center;
+  padding:0;
+  margin:0;
+}
+
+.domeSection img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+/* SCROLL OPENING */
+
+.scrollSection{
+  position:relative;
+  width:100%;
+  margin:0;
+  padding:0;
+
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+
+  overflow:visible;
+}
+
+/* CLOSED SCROLL */
+
+.scrollStage{
+  position:relative;
+  width:92%;
+  max-width:700px;
+
+  height:190px;
+  margin:0 auto;
+
+  overflow:hidden;
+
+  transition:
+    height 4.2s cubic-bezier(.25,.7,.2,1);
+}
+
+/* IMAGE OF THE OPEN SCROLL */
+
+.scrollImage{
+  position:absolute;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:auto;
+
+  display:block;
+
+  opacity:0;
+  transform:scaleY(.12);
+  transform-origin:top center;
+
+  transition:
+    opacity 1.2s ease,
+    transform 4.2s cubic-bezier(.25,.7,.2,1);
+}
+
+/* TOP ROLLER CROPPED FROM SAME IMAGE */
+
+.rollerTop{
+  position:absolute;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:75px;
+
+  z-index:4;
+
+  background-image:url("scroll.PNG");
+  background-repeat:no-repeat;
+  background-size:100% auto;
+  background-position:top center;
+
+  filter:drop-shadow(0 4px 5px rgba(70,30,10,.2));
+}
+
+/* BOTTOM ROLLER CROPPED FROM SAME IMAGE */
+
+.rollerBottom{
+  position:absolute;
+  bottom:0;
+  left:0;
+
+  width:100%;
+  height:75px;
+
+  z-index:4;
+
+  background-image:url("scroll.PNG");
+  background-repeat:no-repeat;
+  background-size:100% auto;
+  background-position:bottom center;
+
+  opacity:0;
+  transform:translateY(-65px);
+
+  transition:
+    opacity 1.3s ease,
+    transform 4.2s ease;
+}
+
+/* OPEN STATE */
+
+.scrollStage.open{
+  height:auto;
+  overflow:visible;
+  padding-bottom:0;
+}
+
+.scrollStage.open .scrollImage{
+  position:relative;
+  opacity:1;
+  transform:scaleY(1);
+}
+
+.scrollStage.open .rollerTop{
+  height:75px;
+}
+
+.scrollStage.open .rollerBottom{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* IMAGE SECTIONS */
+
+.longPicture{
+  width:100%;
+  margin:0;
+  padding:0;
+  position:relative;
+}
+
+.longPicture img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+/* VIDEO FRAME */
+
+.videoSection{
+  position:relative;
+  width:100%;
+
+  padding:12px 14px;
+  margin:0;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.goldFrame{
+  width:100%;
+  position:relative;
+
+  padding:5px;
+
+  border:1.5px solid var(--gold);
+
+  outline:1px solid rgba(198,166,106,.3);
+  outline-offset:4px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.6),
+      rgba(198,166,106,.15),
+      rgba(255,255,255,.4)
+    );
+
+  box-shadow:
+    0 0 15px rgba(198,166,106,.25),
+    inset 0 0 10px rgba(198,166,106,.2);
+}
+
+.goldFrame video{
+  display:block;
+  width:100%;
+  height:auto;
+
+  object-fit:contain;
+  background:transparent;
+}
+
+/* ENDING */
+
+.ending{
+  width:100%;
+  padding:35px 12px 65px;
+
+  text-align:center;
+
+  font-family:'Great Vibes',cursive;
+  color:var(--red);
+
+  font-size:clamp(32px,8vw,48px);
+
+  line-height:1.5;
+
+  text-shadow:
+    0 1px 1px rgba(255,255,255,.8),
+    0 0 8px rgba(255,255,255,.3);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  #mainSite{
+    background:
+      url("silk.JPG") center center / cover fixed;
+  }
+
+  .scrollStage{
+    width:94%;
+    height:150px;
+  }
+
+  .rollerTop,
+  .rollerBottom{
+    height:55px;
+  }
+
+  .videoSection{
+    padding:10px 12px;
+  }
+
+  .ending{
+    padding:28px 10px 55px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+
+<div id="cover" onclick="openInvitation()">
+
+  <img src="cover.JPEG" alt="Invitation Cover">
+
+  <div class="tapText">
+    Tap to Open
+  </div>
+
+</div>
+
+<!-- MUSIC -->
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+<button id="musicBtn" onclick="toggleMusic()" aria-label="Music">
+  <span id="musicIcon">♫</span>
+</button>
+
+<!-- FALLING RED DOTS -->
+
+<div id="petals"></div>
+
+<!-- WEBSITE -->
+
+<main id="mainSite">
+
+  <div class="content">
+
+    <!-- DOME -->
+
+    <section class="domeSection">
+      <img src="domb.PNG" alt="Dome">
+    </section>
+
+    <!-- CLOSED AND OPENING SCROLL -->
+
+    <section class="scrollSection" id="scrollSection">
+
+      <div class="scrollStage" id="scrollStage">
+
+        <img
+          src="scroll.PNG"
+          class="scrollImage"
+          alt="Invitation Scroll"
+        >
+
+        <div class="rollerTop"></div>
+
+        <div class="rollerBottom"></div>
+
+      </div>
+
+    </section>
+
+    <!-- WAQT IMAGE -->
+
+    <section class="longPicture">
+
+      <img src="waqt.JPEG" alt="Invitation Details">
+
+    </section>
+
+    <!-- RIDA VIDEO -->
+
+    <section class="videoSection">
+
+      <div class="goldFrame">
+
+        <video
+          src="rida.MP4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto">
+        </video>
+
+      </div>
+
+    </section>
+
+    <!-- SANO VIDEO -->
+
+    <section class="videoSection">
+
+      <div class="goldFrame">
+
+        <video
+          src="sano.MOV"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto">
+        </video>
+
+      </div>
+
+    </section>
+
+    <!-- ZAINAB IMAGE -->
+
+    <section class="longPicture">
+
+      <img src="zainab.JPEG" alt="Zainab">
+
+    </section>
+
+    <!-- ENDING -->
+
+    <section class="ending">
+
+      Aap sab se shirkat ki guzarish hai
+
+    </section>
+
+  </div>
+
+</main>
+
+<script>
+
+/* MUSIC */
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const musicIcon = document.getElementById("musicIcon");
+
+let musicPlaying = false;
+
+/* OPEN INVITATION */
+
+function openInvitation(){
+
+  const cover = document.getElementById("cover");
+  const site = document.getElementById("mainSite");
+
+  if(cover.classList.contains("zoom")) return;
+
+  /* MUSIC STARTS ON TAP */
+
+  music.play().then(()=>{
+    musicPlaying = true;
+    musicBtn.classList.add("playing");
+    musicIcon.innerHTML = "♫";
+  }).catch(()=>{});
+
+  /* REVEAL SITE BEHIND COVER */
+
+  site.classList.add("visible");
+
+  /* COVER ZOOM */
+
+  cover.classList.add("zoom");
+
+  /* COVER DISAPPEARS */
+
+  setTimeout(()=>{
+    cover.classList.add("hide");
+  },1800);
+
+  setTimeout(()=>{
+    cover.style.display="none";
+  },3900);
+
+  /* ENABLE RED DOTS */
+
+  createDots();
+
+  /* PLAY VIDEOS */
+
+  document.querySelectorAll("video").forEach(video=>{
+    video.play().catch(()=>{});
+  });
+
+}
+
+/* MUSIC BUTTON */
+
+function toggleMusic(){
+
+  if(musicPlaying){
+
+    music.pause();
+
+    musicPlaying=false;
+
+    musicBtn.classList.remove("playing");
+
+    musicIcon.innerHTML="♫";
+
+  }else{
+
+    music.play().then(()=>{
+
+      musicPlaying=true;
+
+      musicBtn.classList.add("playing");
+
+      musicIcon.innerHTML="♫";
+
+    }).catch(()=>{});
+
+  }
+
+}
+
+/* RED DOT PARTICLES */
+
+function createDots(){
+
+  const container=document.getElementById("petals");
+
+  if(container.children.length>0) return;
+
+  for(let i=0;i<35;i++){
+
+    const dot=document.createElement("span");
+
+    dot.className="dot";
+
+    dot.style.left=Math.random()*100+"%";
+
+    dot.style.animationDuration=(9+Math.random()*14)+"s";
+
+    dot.style.animationDelay=(-Math.random()*20)+"s";
+
+    container.appendChild(dot);
+
+  }
+
+}
+
+/* SCROLL OPEN AND CLOSE */
+
+const scrollSection=document.getElementById("scrollSection");
+const scrollStage=document.getElementById("scrollStage");
+
+const scrollObserver=new IntersectionObserver((entries)=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+
+      scrollStage.classList.add("open");
+
+    }else{
+
+      scrollStage.classList.remove("open");
+
+    }
+
+  });
+
+},{
+  threshold:0.25
+});
+
+scrollObserver.observe(scrollSection);
+
+/* CONTINUOUS VIDEO PLAYBACK */
+
+document.querySelectorAll("video").forEach(video=>{
+
+  video.addEventListener("ended",()=>{
+
+    video.currentTime=0;
+
+    video.play().catch(()=>{});
+
+  });
+
+});
+
+/* AUTOPLAY WHEN VIDEO ENTERS VIEW */
+
+const videoObserver=new IntersectionObserver((entries)=>{
+
+  entries.forEach(entry=>{
+
+    const video=entry.target;
+
+    if(entry.isIntersecting){
+
+      video.play().catch(()=>{});
+
+    }else{
+
+      video.pause();
+
+    }
+
+  });
+
+},{
+  threshold:0.15
+});
+
+document.querySelectorAll("video").forEach(video=>{
+
+  videoObserver.observe(video);
+
+});
+
+</script>
+
+</body>
+</html>
+
