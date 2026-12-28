@@ -68,10 +68,11 @@ body{
   inset:0;
   z-index:-10;
   pointer-events:none;
+
   background-image:url("silk.JPG");
-  background-repeat:repeat-y;
-  background-position:center top;
-  background-size:100% auto;
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:cover;
 }
 
 /* MAIN WEBSITE */
@@ -307,7 +308,7 @@ body{
 /* TOP ROD */
 
 .scrollTop{
-  top:calc(var(--rodHeight) * .5);
+  top:calc(var(--rodHeight) * .5 + 3px);
   height:var(--rodHeight);
   z-index:3;
 
